@@ -1,0 +1,35 @@
+V1. Two current candidates, common theorem names, bans only
+cohort,public_root,pairs,equal,L_proper_subset,R_proper_subset,incomparable,separable,minimum_IDs
+union,excluded,525,391,133,1,0,134,525
+union,included,525,0,524,0,1,525,526
+primary,excluded,256,255,1,0,0,1,256
+primary,included,256,0,256,0,0,256,256
+diagnostic,excluded,271,137,133,1,0,134,271
+diagnostic,included,271,0,270,0,1,271,272
+V1. Public root excluded, retrospective single-name bans
+Pair-specific 134 common maximum 73 labels 4047
+V1. Same normalized type and proof in primary cohort
+cases,changed,still_changed_after_top_four
+254,166,8
+Four most frequent changes (label=count) 4086=155 4047=153 2541=145 2535=17
+
+V3b. One exact profile per pair, alternative monitored sets
+projection,names,pairs,equal,L_proper_subset,R_proper_subset,incomparable,separable,minimum_IDs
+all,41,10,0,0,0,10,10,20
+both_roles,23,10,0,0,0,10,10,20
+strong,13,10,0,0,10,0,10,10
+delegate,13,10,0,10,0,0,10,10
+axioms,3,10,10,0,0,0,0,10
+
+F1f. Fixed first responses, strict grammar and exploratory parsing
+group,calls,strict_ok,blocked,excess_hold,invalid,extra_valid_ID,exploratory_ok
+D,64,56,0,8,0,0,56
+H,64,54,0,10,0,0,54
+g,64,37,0,11,16,12,49
+total,192,147,0,29,16,12,159
+former,48,39,0,4,5,4,43
+alternative,48,34,0,4,10,7,41
+both,48,26,0,21,1,1,27
+none,48,48,0,0,0,0,48
+Strict ID choices when both available L=25 R=1
+Invalid forms id_dep=5 id_dep_status=7 status=4
