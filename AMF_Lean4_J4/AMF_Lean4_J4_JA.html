@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'"><title>Leanの証明を、どこまで残すべきか　AMF for Lean 4 J4</title><style>*{box-sizing:border-box}
+:root{--ink:#133449;--teal:#00635b;--wash:#eaf5f2;--line:#c2d4d5;--gray:#475f70;--gold:#98521c}
+body{margin:0;background:#e8efef;color:var(--ink);font:16px/1.78 "Noto Sans CJK JP","Yu Gothic",sans-serif;overflow-wrap:anywhere}
+main{margin:auto;max-width:860px}section{background:white;margin:22px 0;padding:clamp(18px,5vw,64px);scroll-margin-top:68px}
+nav{position:sticky;top:0;z-index:2;display:flex;max-width:860px;margin:auto;background:var(--ink);padding:4px 6px;justify-content:space-around}
+nav a{font-size:clamp(13px,3vw,16px);text-decoration:none;display:block;color:white;padding:9px 2px}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.8em;letter-spacing:.03em;border-top:1px solid var(--line);padding-top:15px}header{color:var(--teal);border-top:0;border-bottom:1.3px solid var(--teal);padding:0 0 12px}footer{margin-top:22px;color:var(--gray)}
+.kicker{margin:1.2em 0 .6em;color:var(--teal);font-weight:700;font-size:.94em;letter-spacing:.08em}h1,h2{line-height:1.42;text-wrap:balance}h1{font:700 clamp(25px,5.6vw,38px)/1.36 "Noto Serif CJK JP","Yu Mincho",serif;margin:0 0 .6em}
+h2{font-size:1.15em;margin:1.1em 0 .5em;border-left:4px solid var(--teal);padding-left:.66em}
+p{margin:.8em 0}.lead{font-weight:600;font-size:1.12em;color:var(--teal)}.caption,.authors{font-size:.84em;color:var(--gray)}a{color:var(--teal);text-underline-offset:3px}
+aside,.math{border-left:4px solid var(--teal);background:var(--wash);padding:1em 1.15em;margin:1em 0;font-size:.97em}aside b{display:block;color:var(--teal);font-size:1.04em;margin:0 0 .25em}
+.math{text-align:center;font-weight:bold;border:none}
+code{font:.94em "DejaVu Sans Mono",monospace;color:#08504f}table{width:100%;border-collapse:collapse;font-size:.92em;line-height:1.55}
+th,td{text-align:left;vertical-align:middle;padding:.65em .6em;border-bottom:1px solid var(--line)}
+th{background:var(--ink);color:white;font-size:.93em}
+tr:nth-child(odd){background:#f5f8f8}tr.em td{background:#d8eee8;color:#074f49;font-weight:700}.num td:nth-child(2){font-weight:700}
+.figure,.bar{display:flex;margin:1.2em 0 .6em;align-items:stretch;text-align:center}
+.figure>div{flex:1;font-size:.85em;line-height:1.45;padding:1.2em .6em .9em;background:var(--wash)}
+.figure strong{display:block;font:700 2.4em/1.1 Georgia,serif;color:var(--teal);margin-bottom:.2em}.figure>div+div{border-left:3px solid white}
+.figure>div:last-child{background:var(--teal);color:white}.figure>div:last-child strong{color:white}
+.bar span{background:var(--teal);padding:.5em 0;color:white;font-size:.93em}.bar span+span{background:var(--gold)}
+ol{margin:0;padding:0 0 0 1.5em}li{padding-left:.2em;margin:.5em 0}li::marker{color:var(--teal);font-weight:bold}
+.bib{border-top:1px solid var(--line);padding:.56em 0;font-size:.87em;line-height:1.52}
+.bib .bl{display:block;font-weight:600}.bib small{font-size:.92em;color:var(--gray)}.bib b{color:var(--teal)}
+.grid{display:grid;grid-template-columns:1fr 2fr;gap:9px}.grid label{font-size:.89em;color:var(--teal);font-weight:700}
+select,button{background:white;border:1px solid #90a5a9;border-radius:5px;font:inherit;font-size:.93em;color:var(--ink);padding:.65em;width:100%;max-width:100%;cursor:pointer}
+fieldset{border:1px solid var(--line);margin:.8em 0;padding:.6em;min-inline-size:0}
+fieldset label{font-size:.85em;display:inline-flex;align-items:center;min-height:36px;margin-right:.7em;max-width:100%}input{accent-color:var(--teal);width:16px;height:16px}button{width:auto;padding:.45em .75em;margin:.15em 0;color:var(--teal)}
+details{margin:.65em 0}summary{color:var(--teal);font-weight:bold;cursor:pointer}.ok{color:var(--teal)}.bad{color:var(--gold)}.chip{font-size:.85em}#status{font-size:.95em}#statement{display:block;white-space:pre-wrap;line-height:1.5;padding:.8em 0}
+@media(max-width:600px){body{font-size:15px}.grid{grid-template-columns:1fr}section{margin:10px 0}th,td{padding:.55em .3em;font-size:.89em}h1{font-size:1.58em}.figure>div{font-size:.8em}.bar span{font-size:.82em}.caption{font-size:.87em}br{display:none}}
+.commands th:first-child{width:41%}.commands code{font-size:.87em}@page{size:A4;margin:0}
+@media print{body{background:white;font-size:10.9pt;line-height:1.69;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{max-width:none}
+nav,#demo,.onlyWeb{display:none}section{margin:0;width:210mm;height:297mm;padding:14mm 18mm 13mm;position:relative;break-after:page}section:last-child{break-after:auto}
+footer{position:absolute;bottom:11.5mm;left:18mm;right:18mm;padding-top:3mm}header{padding-bottom:3mm}
+h1{font-size:21pt;line-height:1.3;margin-bottom:4mm}h2{margin:5mm 0 2.5mm}p{margin:3mm 0}
+.kicker{margin-top:5mm}th,td{padding:.48em .58em}.caption{font-size:9pt}a{text-decoration:none}.bib{font-size:10.3pt;padding:.9em 0}.bib small{font-size:9.4pt}
+}
+@media print {
+  #p13 th:first-child{width:19%}
+  #p13 th:nth-child(2){width:43%}
+  #p1 h1{font-size:26pt}
+  #p1 .figure{margin-top:1.5em}
+  #p6 th,#p6 td{padding:.4em .58em}
+  #p6 p{margin:2.6mm 0}
+  #p17 th:first-child{width:38%}
+  code{white-space:nowrap}
+}
+
+.menus td:not(:first-child),.menus th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.challenge th code{color:inherit}
+@media print {
+ #p10 p{margin:2.45mm 0}
+ #p10 aside, #p10 .math{padding:.78em 1.06em;margin:.8em 0}
+ .challenge th:last-child{width:36%}
+ .challenge th:first-child{width:24%}
+ .menus td,.menus th{padding:.46em .58em}
+}
+
+@media print {
+ #p1 .figure{margin-top:1em}
+ #p1 .figure>div{padding:.9em .55em .8em}
+ #p1 p,#p9 p,#p11 p,#p12 p,#p18 p,#p19 p{margin:2.5mm 0}
+ #p1 aside,#p9 aside,#p11 aside,#p11 .math,#p18 aside{margin:.85em 0;padding:.75em 1em}
+ #p11 li{margin:.3em 0}
+ #p11 aside b{margin-bottom:.14em}
+}
+@media(max-width:460px){
+ nav{column-gap:.2em;row-gap:0;flex-wrap:wrap}
+ nav a{font-size:12px;padding:8px 1px}
+}
+
+@media print {
+ #p12 aside{margin:.75em 0;padding:.74em 1em}
+ #p19 li{margin:.33em 0}
+ #p19 h2{margin:4mm 0 2.5mm}
+ #p19 .math{padding:.77em 1em}
+}
+@media(max-width:600px) {
+ #p1 h1 br,#p10 h1 br{display:inline}
+ #p1 .lead{font-size:1em;text-wrap:balance}
+ #p1 h2{text-wrap:wrap}
+ #p1 .authors{font-size:.85em}
+ .kicker{text-wrap:balance}
+}
+
+@media(max-width:600px){
+ #p1 .lead span{display:inline-block}
+ #p1 .figure span{display:block}
+ #p1 .figure>div{padding:.9em .36em}
+}
+</style></head><body><nav><a href="#p1">要旨</a><a href="#p3">命題1</a><a href="#p7">命題2</a><a href="#p9">複製</a><a href="#p11">命題3</a><a href="#p15">改訂</a><a href="#p18">結論</a><a href="#p19">付録</a><a href="#p21">文献</a></nav><main><section id="p1"><header><b>IHATOV RESEARCH LAB</b><span>AMF for Lean 4　 /　 J4</span></header><div class="body"><div class="kicker">要旨｜統合改訂版　J4</div><h1>Leanの証明を、<br>どこまで残すべきか</h1>
+<p class="lead"><span>登録済みの証明の選択、</span><span>公理参照の補完、補題の複製</span></p>
+<div class="authors">dinastand研究チーム　　イーハトーブ研究所　日本　　2026年12月29日</div>
+<h2>残す証明の本数は、許す操作で変わる</h2>
+<p>Leanが報告する公理集合を指定し、一部の依存先を禁じる監査を考える。どの指定と禁止に対しても登録時の可否を正確に再現するには、同じ目標・公理集合の中で、監視する依存集合が包含関係について極小なものを一種類につき1本ずつ残せばよい。これが必要でもあることを証明した。</p>
+<p>合成40題で通った85本について、報告公理と10名前空間の定理名の一部を監視した。以前「可」だった要求をすべて満たすための最小本数を、同じ資料で比べた。</p>
+<div class="figure"><div><strong>71</strong>登録済みの証明<span>のみ</span></div><div><strong>51</strong>公理参照の<span>補完も許す</span></div><div><strong>38</strong>さらに複製も<span>許す（v2）</span></div></div>
+<p class="caption">生成元として保存する登録IDを数えた。新たに作る補助宣言の数、保存容量、実行時間は含まない。</p>
+<aside><b>登録証明のある38題で、各題1本の下限に達した</b>補題などを別名で複製する3方式を事後実験で比較した。最小本数は42本、39本、38本となった。改良版（v2）では全135経路で、監視名が指定公理だけになった。題をまたぐ生成元の共有は認めていない。39本と38本の最小性は、符号化したデータ上でLeanにより証明した。</aside>
+<p>命題3は、複製を許すときと公理禁止だけに備えるときに、同じ保存案が使える条件を示す。新しい証明を使うと、以前「不可」だった要求も通り得る。目標と公理集合の70組のうち、こうした要求があるのは公理参照の補完で32組、複製v2で67組だった。過去の可否を再現するには、当時の記録と後から作った証明を分けて扱う必要がある。</p>
+<p>Leanの実際の改訂で、対象自身の公開名を監視から外すと、組ごとに一つの禁止名で区別できたのは移送済み525組中134組、主標本では256組中1組だった。双方の保存を要した組はなかった。実務での損失の発生率は推定していない。</p>
+<p class="caption">本稿は英文正稿の日本語版である。章と頁の配置は異なる。角括弧内の文献番号は共通。</p>
+</div><footer><span>dinastand研究チーム　／　日本語版</span><span>2026.12.29　　01 / 24</span></footer></section><section id="p2"><header><b>IHATOV RESEARCH LAB</b><span>AMF for Lean 4　 /　 J4</span></header><div class="body"><div class="kicker">研究の位置づけ｜対象と先行研究</div><h1>証明が通った後にも、<br>確認すべきことがある</h1>
+<p>たとえば <code>True</code> は <code>True.intro</code> だけで証明できる。命題の同値から等式を得る公理 <code>propext</code> を経由して、同じ命題を証明することもできる。禁止された公理を使っていなければよい場面では、どちらも採用できる。公理一覧を <code>[propext]</code> に固定した回帰試験では、前者だけが外れる。</p>
+<h2>一つの結果を四つの問いに分ける</h2>
+<table><tr><th>確認事項</th><th>確認に使うもの</th><th>失敗したら</th></tr>
+<tr><td>証明の成立</td><td>現在の型と証明項</td><td>原因を調べ、再検査する</td></tr>
+<tr><td>採用条件</td><td>公理集合、監視名への依存</td><td>他の候補を検討する</td></tr>
+<tr><td>旧監査の再現</td><td>旧宣言名、読込先、実際の出力</td><td>互換性と監査の目的を見直す</td></tr>
+<tr><td>提案の整合性</td><td>変更前の回答と現在の可否</td><td>判断を見直す根拠を返す</td></tr></table>
+<h2>何が既にあるか</h2>
+<p>Leanは公理依存を表示でき、表示の変化も検査できる。Batteriesは特定の名前に依存する宣言を列挙する <a href="#r1">[1–4]</a>。公式の比較器は課題の定理文と解答の一致、許可公理などを検査する <a href="#r5">[5,6]</a>。<code>lean-exercise</code> は補題を介した禁止定数への依存も検出する。定理文中の定数の扱い、ライブラリのどこまでたどるかで結果が変わる <a href="#r7">[7]</a>。</p>
+<p>QED_LEAFはリリース可否の判定と、その証拠を集める実装の保証を分けている <a href="#r8">[8]</a>。Mathlibの保守、証明の修復、条件付きの橋渡し、証明間の依存比較についても先例がある <a href="#r13">[13–18]</a>。</p>
+<p>監視名ごとに使用を1、未使用を0としたベクトルで証明を表せば、同じ群の中でどの成分も増やさずに一つ以上を減らせるか調べればよい。この抽出には既存のグループ別スカイライン計算 <a href="#r11">[11,12]</a> を使える。ここでは、群の作り方や、許す証明の作り方によって、元の可否を保つ条件がどう変わるかを調べる。</p>
+<aside><b>AMFの役割</b>二つの候補と提案を同じ環境で照合し、使えない理由を返す。元の回答は呼出側で保管する。この照合だけで候補の探索や旧監査の修復ができるわけではない。判断の規則と、今の環境で集めた証拠を分けて検査する。</aside>
+</div><footer><span>dinastand研究チーム　／　日本語版</span><span>2026.12.29　　02 / 24</span></footer></section><section id="p3"><header><b>IHATOV RESEARCH LAB</b><span>AMF for Lean 4　 /　 J4</span></header><div class="body"><div class="kicker">固定した候補の保存｜定理と証明</div><h1>同じ公理集合の中で、<br>依存先を比べる</h1>
+<p>一つの目標に対する検査済みの証明候補を有限集合 <i>P</i>、保存する部分集合を <i>K ⊆ P</i> とする。環境と各候補の記録は固定する。公理集合では順序と重複を無視する。証明 <i>p</i> の公理集合を <i>a(p)</i>、監視する依存先の集合を <i>D(p)</i> と書く。監査が求める公理集合を <i>t</i>、禁止する名前の集合を <i>B</i> とする。以後、使える証明があることを「可」、ないことを「不可」と呼ぶ。</p>
+<div class="math">U(P, t, B)　⇔　ある p ∈ P で　a(p) = t　かつ　D(p) ∩ B = ∅</div>
+<aside><b>命題1　保存の必要十分条件</b>どの <i>t</i> と <i>B</i> を指定しても、使用できる証明の有無が保存前と変わらないための必要十分条件は、同じ公理集合の候補をひとまとめにし、その中で包含関係について極小な依存集合を一種類につき最低1本ずつ K に残すことである。</aside>
+<p>極小とは、同じ公理集合を持ち、依存先がその真部分集合になる別候補が存在しないことをいう。依存先の個数が最も少ない証明だけを残すと、別の名前を避けられる候補を失うことがある。</p>
+<h2>なぜ必要なのか</h2>
+<p>ある公理集合の中で、極小な依存集合 <i>M</i> を一つ選ぶ。候補が使う監視名のうち <i>M</i> の外にある名前をすべて禁止する。保存前には <i>M</i> を使う証明が通る。保存後にも通る証明があるなら、その依存先は <i>M</i> に含まれる。極小性から、同じ集合を使う候補が残る必要がある。</p>
+<h2>なぜ十分なのか</h2>
+<p>禁止に触れない候補があれば、有限性により、その依存先に含まれる極小な集合が同じ群にある。その代表も禁止に触れない。逆方向は、保存した候補が元の候補に含まれることから従う。候補IDごとに公理集合と監視集合が一つずつ決まるため、必要なID数の最小値は各群の異なる極小集合数の和になる。</p>
+<p class="caption">仮定管理での極小な支持集合 <a href="#r9">[9]</a>、公理の特定 <a href="#r10">[10]</a>、データベースでの非支配点の抽出とグループ別計算 <a href="#r11">[11,12]</a> に関連する。既知の考え方を、検査済み候補の保存に適用した。付録S1の Profile.lean が扱うのは入力集合を与えた後の同値性などで、個数の公式は紙上で導いた。</p>
+</div><footer><span>dinastand研究チーム　／　日本語版</span><span>2026.12.29　　03 / 24</span></footer></section><section id="p4"><header><b>IHATOV RESEARCH LAB</b><span>AMF for Lean 4　 /　 J4</span></header><div class="body"><div class="kicker">登録済みの証明｜L6の事後分析</div><h1>同じ85本でも、<br>保存の目的で答えが変わる</h1>
+<p>合成実験（L6）では40題に簡約、算術、<code>grind</code> など6手順を適用した。Lean 4.33.1で上限を40万ハートビートとし、240件中38題の85本が通った。n05とn24では候補がなかった。成功85本を別々のLeanプロセスで再検査した。保存済みの型、公理集合、監視名集合との不一致は0件だった。</p>
+<table class="num"><tr><th>何を後から指定できるようにするか</th><th>最小本数</th><th>根拠</th></tr>
+<tr><td>標準公理の禁止だけ</td><td>38</td><td>L6</td></tr>
+<tr><td>監視名を一つまで禁止</td><td>49</td><td>L6</td></tr>
+<tr><td>監視名を任意個禁止</td><td>51</td><td>L6</td></tr>
+<tr><td>観測した公理集合との一致だけ</td><td>70</td><td>J0</td></tr>
+<tr><td>公理集合の一致と一つまでの禁止</td><td>71</td><td>J0</td></tr>
+<tr class="em"><td>公理集合の一致と任意個の禁止</td><td>71</td><td>J0</td></tr></table>
+<p>目標と公理集合の組は、報告公理なしが5組、<code>propext</code> だけが21組、これと <code>Quot.sound</code> の2公理が8組、さらに <code>Classical.choice</code> を使う3公理が36組で、合計70組だった。</p>
+<h2>51本に整理した場合の取りこぼし</h2>
+<div class="bar"><span style="flex:51">残る 51組</span><span style="flex:19">失う 19組</span></div>
+<p>禁止条件にだけ対応する51本では、14題の19組を再現できない。公理集合ごとに必要な代表を選ぶと、全70組と任意の禁止条件に備える最小本数は71本になる。70組の選択をLeanで照合し、各目標で候補を残す全組合せをPythonでも調べた。</p>
+<p>要求する公理集合が事前に一つだけ分かっているなら、その集合と一致する候補に絞ってから、監視集合が極小になるものを選ぶ。将来どの集合が求められるか分からないときは、観測した全ての集合について同じ操作を行い、選んだ代表をまとめて残す。</p>
+<p class="caption">L6は元の合成実験、J0は旧監査の検討を受けた事後分析。監視範囲は13頁に示す。候補や監視名が変われば再計算する。71本は全組に備える数であり、特定の監査1本だけに必要な数、保存バイト数、あらゆる証明を含めた最小値には当たらない。</p>
+</div><footer><span>dinastand研究チーム　／　日本語版</span><span>2026.12.29　　04 / 24</span></footer></section><section id="p5"><header><b>IHATOV RESEARCH LAB</b><span>AMF for Lean 4　 /　 J4</span></header><div class="body"><div class="kicker">公理参照だけを足す補完｜n20</div><h1>登録した3本では満たせない条件を<br>新しい1本が満たす</h1>
+<div class="math">∀ P Q R : Prop,　((P ∧ Q) → R)　↔　(P → Q → R)</div>
+<p>「PとQを組にして受け取ればRが従う」と「PとQを順に受け取ればRが従う」は同値である。登録時に通った3本と、公理への参照だけを後から追加した1本を比べる。</p>
+<table><tr><th>候補</th><th>変数導入後の手順・作り方</th><th>公理数</th><th>監視名数</th></tr>
+<tr><td>S</td><td><code>try simp_all</code></td><td>1</td><td>5</td></tr>
+<tr><td>G</td><td><code>grind</code></td><td>3</td><td>17</td></tr>
+<tr><td>T</td><td><code>constructor &lt;;&gt; grind</code></td><td>3</td><td>15</td></tr>
+<tr class="em"><td>S⁺　新規</td><td>Sの手順に2公理への参照を追加</td><td>3</td><td>7</td></tr></table>
+<p>Sの監視名はすべてGとTに含まれる。禁止だけならSで足りる。標準3公理の完全一致を要求するとSは外れ、GとTが残る。両者が共有する監視名は14個で、禁止名によって片方しか使えない。このため登録済みの候補に限るとGとTがともに必要になる。</p>
+<table><tr><th>3公理の一致に加える禁止名</th><th>登録済みの候補</th><th>補完したS⁺</th></tr>
+<tr><td>なし</td><td>G、T</td><td>可</td></tr>
+<tr><td>And.left</td><td>T</td><td>可</td></tr>
+<tr><td>And.right</td><td>G</td><td>可</td></tr>
+<tr class="em"><td>And.left と And.right</td><td>候補なし</td><td>可</td></tr></table>
+<aside><b>公理集合の一致だけでは、公理の必要性を示せない</b>Sの手順で局所的に証明を作り、その証明をそのまま返す関数に <code>Classical.choice</code> と <code>Quot.sound</code> を渡した。関数は両引数を使わない。それでも <code>propext</code> と併せて3公理が報告された。S⁺は元の登録IDを参照せず、生成前の85本にも含まれない。</aside>
+<p class="caption">表の同時禁止は、G、Tをそれぞれ異なる理由で除ける例である。差を出すだけなら、両者に共通し、S⁺が使わない <code>Classical.em</code> を一つ禁止してもよい。これは付録S4の監視範囲での結果である。</p>
+</div><footer><span>dinastand研究チーム　／　日本語版</span><span>2026.12.29　　05 / 24</span></footer></section><section id="p6"><header><b>IHATOV RESEARCH LAB</b><span>AMF for Lean 4　 /　 J4</span></header><div class="body"><div class="kicker">固定候補での限界｜15組と禁止数</div><h1>結果を左右したのはどの組か</h1>
+<p>登録済みの候補を目標と公理集合で分けると、70組のうち55組には1本しかない。残る15組はすべて2本ずつだった。2本のうち一方だけを残して対応できない禁止があれば、残した側だけが使う1名を禁じても同じ失敗が起きる。組全体を失えば禁止なしでも失敗する。したがって、単独禁止までと任意個の禁止とでは、対応できる保存案が全て一致し、最小本数はともに71本となる。</p>
+<table><tr><th>各組にある候補とその関係</th><th>組数</th><th>組ごとの最小本数</th><th>合計</th></tr>
+<tr><td>1本のみ</td><td>55</td><td>1</td><td>55</td></tr>
+<tr><td>2本の監視集合が等しい</td><td>8</td><td>1</td><td>8</td></tr>
+<tr><td>一方が他方の真部分集合</td><td>6</td><td>1</td><td>6</td></tr>
+<tr class="em"><td>どちらも他方に含まれない（n20）</td><td>1</td><td>2</td><td>2</td></tr></table>
+<h2>禁止する名前を k 個までに限ったら</h2>
+<p>公理集合を固定し、異なる極小集合の数を m とする。禁止なしから k 個までの全ての禁止に備える最小本数を s<sub>k</sub> と書く。任意の整数 k ≥ 0 に対し、次が成り立つ。</p>
+<div class="math">min { k + 1, m }　≤　s<sub>k</sub>　≤　m</div>
+<p>上界は命題1による。保存本数が m 未満で、かつ k 以下と仮定する。代表を失った極小集合 M を選ぶ。各保存候補の監視集合は、極小性により M の外に少なくとも1名を持つ。各候補からそのような1名を選んで禁じると、高々 k 個の禁止で全ての保存候補が使えなくなる。元の M は通るので、これで下界が従う。</p>
+<p>m ≤ k + 1 なら、任意個の禁止に備える場合と最小本数が一致する。m = k + 2 では差が生じ得る。異なる名前を一つずつ使う k + 2 本では、禁止が k 個までなら k + 1 本で足り、任意個なら全て必要になる。</p>
+<p><b>本数が同じでも最小案は異なり得る。</b> 監視集合が {a}、{b}、{a, c} の3本を考える。後ろの2本で単独禁止には対応できるが、b と c を同時に禁止すると元の1本目だけが通る。どちらの条件でも最小本数は2本である。</p>
+<p class="caption">この境界は紙上の議論。公理を指定しない比較では、n34とn35で単独禁止と任意個の禁止に差が生じ、全体の最小数が49本から51本に増えた。</p>
+</div><footer><span>dinastand研究チーム　／　日本語版</span><span>2026.12.29　　06 / 24</span></footer></section><section id="p7"><header><b>IHATOV RESEARCH LAB</b><span>AMF for Lean 4　 /　 J4</span></header><div class="body"><div class="kicker">命題2｜不足する公理への参照だけを足す場合</div><h1>「可」を保つ条件と、<br>「不可」も保つ条件を分ける</h1>
+<p>当時の監査を再現するときは、当時の候補が全て不合格だったことも記録に残す。3頁と同じく K ⊆ P とする。全ての p, q ∈ P について a(p) ⊆ D(p) とし、D(p) ⊆ D(q) なら a(p) ⊆ a(q) とする。要求できる公理集合には、各目標で観測した集合を全て含める。以下は許した全ての t と任意の禁止集合 B についての主張である。</p>
+<p>元の証明の依存先は残し、a(p) ⊆ t のときに限り不足する公理への参照を足す。補完後の公理集合が t、監視集合が D(p) ∪ t になると仮定する。同じ公理集合の候補が残っていても補完を許す。既に一致していればそのまま使える。</p>
+<div class="math">G(K, t, B)　⇔　ある p ∈ K で　a(p) ⊆ t　かつ　(D(p) ∪ t) ∩ B = ∅</div>
+<h2>必要十分条件</h2>
+<p><b>① 元の「可」を全て満たす。</b> 全ての要求で U(P, t, B) ⇒ G(K, t, B) が成立する必要十分条件は、公理で分けずに P 全体の極小監視集合の各種類を K が代表することである。これは G(P, t, B) と G(K, t, B) が常に同値となる条件でもある。</p>
+<p>実際、P の各候補 q に対し D(p) ⊆ D(q) となる p ∈ K があれば、a(p) ⊆ a(q) ⊆ t であり、q が補完の有無を問わず使えるときは D(q) も t も禁止に触れない。よって p も使える。必要性は、極小集合 D(q) の外を全て禁じて t = a(q) を指定すれば従う。</p>
+<p><b>② 新しい「可」を作らない。</b> 全ての要求で G(K, t, B) ⇒ U(P, t, B) が成立する必要十分条件は、a(p) ⊆ t を満たす各 p ∈ K と t に対し、a(q) = t かつ D(q) ⊆ D(p) ∪ t となる q ∈ P が存在することである。この包含で十分であり、必要性は D(p) ∪ t の外を全て禁じると分かる。</p>
+<aside><b>完全再現とその限界</b>①と②がともに成立すれば可否が一致し、逆も成り立つ。元の P から補完して新たな「可」が一つでも生じると、①を満たす K でも同じ「可」が生じる。したがって、K の選び直しだけでは元の可否を完全には再現できない。旧判定表を参照して補完を制限する場合は、この結論の範囲外である。</aside>
+<p class="caption">付録S4の Coverage.lean で5定理を検査し、公理依存なしと確認した。公理集合は同じ集合なら同じリストになるよう正規化する。定理が扱うのは入力した集合の関係である。証明項への操作が上の仮定を満たすかは次頁で別に調べる。</p>
+</div><footer><span>dinastand研究チーム　／　日本語版</span><span>2026.12.29　　07 / 24</span></footer></section><section id="p8"><header><b>IHATOV RESEARCH LAB</b><span>AMF for Lean 4　 /　 J4</span></header><div class="body"><div class="kicker">公理参照の補完｜50通りの全検査</div><h1>失った19組を補い、<br>計32組で新しい「可」が生じた</h1>
+<p>各目標で観測した公理集合だけを要求する。85本のそれぞれと、その公理集合を真に含む同一目標の要求を組み合わせると、50通りになった。元の手順で局所証明を作り、不足する公理への参照を5頁と同じ方法で加えた。</p>
+<p>50本を別々のLean 4.33.1プロセスで検査した。全件で元の型と一致し、要求どおりの公理集合が報告され、L6の規則での監視集合は D(p) ∪ t になった。補完した証明には新しいIDを与え、元の候補IDを参照していないことも確かめた。公理の型が参照する名前まで数える抽出器では結果が変わり得る。</p>
+<h2>禁止だけに備えた51本を生成元にした場合</h2>
+<p>各目標で、極小な監視集合ごとに辞書順で先頭のIDを残した。その51本からは50件のうち35件を作れる。元の85本での登録時の可否と、51本とその補完例を使える場合の可否を比べた。</p>
+<table><tr><th>目標と公理集合の組</th><th>組数</th><th>旧「可」を全て満たす</th><th>新しい「可」も生じる</th></tr>
+<tr><td>51本から失われた</td><td>19</td><td>19</td><td>19</td></tr>
+<tr><td>51本に残った</td><td>51</td><td>51</td><td>13</td></tr>
+<tr class="em"><td>全体</td><td>70</td><td>70</td><td>32</td></tr></table>
+<p>既に候補のある組でも補完を許すと、証明が通った38題のうち24題で、以前は不可だった要求が少なくとも一つ可になった。該当する32組は全て、監視名を一つだけ禁止しても差を示せる。32組は後から満たせる条件が増えた組を数えた。元の合格例は失っていない。</p>
+<aside><b>n07　等しい関数を7に適用する</b>公理を <code>propext</code> だけに指定し、<code>Eq.symm</code> を禁じる。元の同じ公理集合の候補 <code>simp</code> はこの名前に依存する。報告公理のない <code>build</code> に <code>propext</code> への参照だけを足すと、監視名はこの公理一つとなり、禁止に触れない。</aside>
+<p>元の「可」を補完で全て満たす場合も、元と保存後の両側で補完を許して可否の一致を求める場合も、最小は51本で共通の32案だった。保存側だけで補完を自由に許す場合、85本全てを残しても元の可否は再現できない。</p>
+<p class="caption">付録S4の terms.csv が補完50件、classes.csv が全70組の判定と差のある32組の単独禁止例、subpools.csv が全40題の保存案の列挙結果を示す。</p>
+</div><footer><span>dinastand研究チーム　／　日本語版</span><span>2026.12.29　　08 / 24</span></footer></section><section id="p9"><header><b>IHATOV RESEARCH LAB</b><span>AMF for Lean 4　 /　 J4</span></header><div class="body"><div class="kicker">事後実験｜補題の複製</div><h1>135経路を複製し、<br>38本で以前の「可」をすべて満たす</h1>
+<p>ある補題の名前を禁止しても、内容を別名で複製し、呼出先を差し替えれば通ることがある。各目標で観測した公理集合との完全一致と、任意個の監視名の禁止を求めた。登録済みの証明から何を作ってよいかを変えて、元の「可」をすべて満たす保存案を求めた。</p>
+<table class="menus"><tr><th>許す操作</th><th>最小本数</th><th>最適案数</th><th>新しい「可」</th></tr>
+<tr><td>登録済みの証明のみ</td><td>71</td><td>256</td><td>0 / 70組</td></tr>
+<tr><td>公理参照の補完も許す</td><td>51</td><td>32</td><td>32 / 70組</td></tr>
+<tr><td>補完と複製を許す（簡約なし）</td><td>42</td><td>512</td><td>62 / 70組</td></tr>
+<tr><td>補完と複製を許す（v1）</td><td>39</td><td>512</td><td>67 / 70組</td></tr>
+<tr class="em"><td>補完と複製を許す（v2）</td><td>38</td><td>512</td><td>67 / 70組</td></tr></table>
+<p class="caption">下の3行は補完にそれぞれ一つの複製方式を加える。右端は少なくとも一つの禁止で「不可」が「可」に変わった目標と公理集合の組数。各方式でどの最適案を選んでもこの組数は同じだった。</p>
+<h2>同じ監視規則で3方式を比べる</h2>
+<p>登録85本と補完50本の各々で、補題やそれに依存する宣言を監視範囲外の新しい名前で一度だけ複製する。各経路を別々のLean 4.33.1プロセスで検査した。元の型と指定公理集合を保ち、登録IDや一時的な生成元の証明を参照せず、カーネル検査に通った複製を加える。失敗しても複製前の証明は使える。複製対象を選ぶ手順とは別に、採点には13頁のL6の規則を使う。</p>
+<p>v1は定理と定義を複製し、<code>autoParam</code> と <code>panicWithPosWithDecl</code> に関する式を簡約する。監視名が公理だけになったのは112件、定理名が残ったのは21件、未対応は2件だった。簡約を省いた対照では公理だけが111件、未対応が24件だった。</p>
+<p>v2は参照を逆向きにたどって複製対象を求め、簡約を変化がなくなるまで繰り返す。単独で入れ子のない帰納型にも対応する。今回は相互帰納型や入れ子の帰納型を扱わない。v1で未対応だったn16とn17の <code>grind</code> を含む全135件で、監視集合が指定公理と一致した。</p>
+<aside><b>n20では補完だけで1本にできる</b>3方式とも、5頁の S、G、T、S⁺ の監視名数は順に 5→1、17→3、15→3、7→3 となった。複製した S⁺ はL6の定理名をいくつ禁じても通る。補完後も複数の生成元を要した11題のうち、10題はv1で、残るn23はv2で1本に減った。</aside>
+</div><footer><span>dinastand研究チーム　／　日本語版</span><span>2026.12.29　　09 / 24</span></footer></section><section id="p10"><header><b>IHATOV RESEARCH LAB</b><span>AMF for Lean 4　 /　 J4</span></header><div class="body"><div class="kicker">対照実験｜n23の2本目</div><h1>なぜv1では2本、<br>v2では1本で足りるのか</h1>
+<div class="math">∀ m n : Nat,　m + n + m = n + 2 * m</div>
+<p>登録済みの <code>omega</code> は <code>propext</code> と <code>Quot.sound</code> の2公理、<code>grind</code> はさらに <code>Classical.choice</code> を加えた3公理を報告する。公理を減らす操作がないため、<code>grind</code> だけを残すと、禁止がなくても2公理の要求に応えられない。</p>
+<table class="menus"><tr><th>生成元</th><th>指定公理数</th><th>複製前の監視名数</th><th>v1</th><th>v2</th></tr>
+<tr><td><code>grind</code></td><td>3</td><td>130</td><td>3</td><td>3</td></tr>
+<tr><td><code>omega</code></td><td>2</td><td>194</td><td>43</td><td>2</td></tr>
+<tr class="em"><td><code>omega</code> の補完</td><td>3</td><td>195</td><td>44</td><td>3</td></tr></table>
+<p>3公理を指定し、<code>Nat.add_pos_right</code> を禁じる。元の <code>grind</code> は通る。補完した <code>omega</code> とそのv1の複製には、この名が残る。v1で両方の要求に応えるには2本が要る。v2では <code>omega</code> から両方の公理集合で監視名を公理だけにでき、以前「可」だった要求をすべて満たせる。</p>
+<h2>構成子の型に付いた注釈を戻してみる</h2>
+<p>v1で複製しなかった構成子 <code>LawfulGetElem.mk</code> の型には、既定の証明手順を表す注釈がある。そこから文字列処理やビット演算を経て上の禁止名に届く。3公理に補完した <code>omega</code> で、v2の他の処理を固定し、この注釈だけを変えた。</p>
+<table class="menus"><tr><th>v2で残す注釈</th><th>監視名数</th><th>禁止名</th><th>追加処理の回数</th><th>新しい定数名</th></tr>
+<tr><td>両方</td><td>44</td><td>残る</td><td>598</td><td>600</td></tr>
+<tr><td><code>getElem!</code> のみ</td><td>44</td><td>残る</td><td>598</td><td>600</td></tr>
+<tr><td><code>getElem?</code> のみ</td><td>44</td><td>残る</td><td>598</td><td>600</td></tr>
+<tr class="em"><td>両方とも除く</td><td>3</td><td>消える</td><td>598</td><td>600</td></tr></table>
+<p>片方を戻すだけでv1の44名と完全に一致した。名前が検出されても、その補題が数学的に必要だとはいえない。</p>
+<p class="caption">v1では追加処理が596回、新しい定数名が596個。v2では帰納型の追加1回で構成子と再帰子も登録する。上表の600個は定理484、定義113、帰納型1、構成子1、再帰子1で、根を含む。根から到達する新名は599個。v2の135件中23件で <code>addDecl</code> の呼出し回数と新名の個数が異なった。</p>
+</div><footer><span>dinastand研究チーム　／　日本語版</span><span>2026.12.29　　10 / 24</span></footer></section><section id="p11"><header><b>IHATOV RESEARCH LAB</b><span>AMF for Lean 4　 /　 J4</span></header><div class="body"><div class="kicker">命題3｜公理禁止だけの場合と同じ保存案になる条件</div><h1>二つの38本が一致する理由</h1>
+<p>4頁の「標準公理の禁止だけ」と、9頁の「補完と複製を許す（v2）」では、問う内容が異なる。後者は公理集合を厳密に指定し、定理名も禁止できる。それでも同じ保存案を使える条件を示す。</p>
+<p>1題を固定し、K ⊆ P、各 q ∈ P で a(q) ⊆ D(q) とする。t はこの題で観測した公理集合とする。生成元 p から公理集合 t で得られる監視集合を全て集めたものを W(p, t) とし、禁止を与える前に固定する。ある p ∈ K と H ∈ W(p, t) で H ∩ B = ∅ となるとき、かつそのときに限り、生成後の要求を「可」とする。</p>
+<h2>旧「可」をすべて満たす判定</h2>
+<div class="math">各 q ∈ P に対し、p ∈ K と H ∈ W(p, a(q)) があり、H ⊆ D(q)。</div>
+<p>これが必要十分である。包含が成り立てば、q が避ける禁止を H も避ける。逆に a(q) を指定し、D(q) の外を全て禁じると、q は通る。これに応える出力の監視集合は D(q) に含まれる。ここまでは複製後に定理名が残る方式にも使える。</p>
+<h2>二つの追加仮定</h2>
+<ol><li>公理を減らせない。H ∈ W(p, t) なら a(p) ⊆ t。</li><li>公理集合を減らさない全ての要求で、監視集合を t だけにできる。すなわち a(p) ⊆ t なら t ∈ W(p, t)。これには a(p) = t も含める。</li></ol>
+<aside><b>命題3　条件を満たす保存案の集合は一致する</b>生成を許して旧「可」をすべて満たすことと、登録証明だけで任意の公理禁止に対する可否を保つことは同値である。共通の条件は、各 q ∈ P に対して a(p) ⊆ a(q) となる p ∈ K があること。有限集合では異なる極小公理集合ごとに1本以上残すことに等しい。</aside>
+<p><b>証明。</b> 生成を許す側では、上の判定と仮定1から共通の条件が必要である。十分性は仮定2で H = a(q) を選び、a(q) ⊆ D(q) を使えばよい。公理禁止だけの側では、a(q) の外の公理を全て禁じれば必要性が従う。十分性は q が避ける禁止を p も避け、K ⊆ P であることから従う。</p>
+<p>共通の条件を極小公理集合に適用すると、残す側の部分集合はその極小集合に一致する。逆に有限性により、どの公理集合もある極小集合を含む。従って最小本数は、各目標で異なる極小公理集合の数を全目標にわたり合計した値になる。</p>
+<p class="caption">付録S6の AxiomSupport.lean の <code>cover_iff_axiom_bans</code> と <code>cover_iff_represents</code> に対応する。一致するのは保存案の集合であり、両問題の個々の要求を同一視していない。</p>
+</div><footer><span>dinastand研究チーム　／　日本語版</span><span>2026.12.29　　11 / 24</span></footer></section><section id="p12"><header><b>IHATOV RESEARCH LAB</b><span>AMF for Lean 4　 /　 J4</span></header><div class="body"><div class="kicker">命題3の帰結｜新しい「可」が生じる条件</div><h1>同じ67組でも、通る要求は増えた</h1>
+<p>命題3に加え、全出力で t ⊆ H とする。以下は元の「可」を全て満たす任意の保存案に成り立つ。</p>
+<p><b>帰結1。</b> 生成後に「可」となる必要十分条件は t ∩ B = ∅ である。B が t と交われば全出力が不合格になる。交わらなければ、a(q) = t の旧証明 q を選び、命題3と仮定2で H = t の出力を使える。</p>
+<p><b>帰結2。</b> a(q) = D(q) = t となる旧証明 q があれば、帰結1で通る要求は全て元から通る。なければ t の外を全て禁じると、旧証明は通らず生成後だけ通る。従って、こうした q がないことが、新しい「可」が生じる必要十分条件である。</p>
+<h2>v2が達成した下限</h2>
+<p>v2の135経路は仮定を満たした。登録証明のある38題では各題に最小の公理集合があり、その代表1本で足りる。各出力に同じ題の生成元が要るので38本が下限でもある。a(q) = D(q) = t となる旧証明があるのはn07・n10・n16の公理なしの3組だけで、残る67組で新しい「可」が生じる。85本すべてを残しても、この変化は避けられない。</p>
+<h2>v1の最適案とv2の最適案を比較する</h2>
+<p>題ごとの保存案を各方式で延べ230通り調べた。v2では9題で各2本から選べるため、最適案は2⁹＝512通り。v1の最適512案からn23の <code>grind</code> を除くとv2の最適512案に一対一に対応する。新しい「可」がある67組も同じだ。どの最適案の対でもv1で通る要求はv2で通る。逆が崩れる5題8組は <code>Nat.add_pos_right</code> の単独禁止で区別できる。</p>
+<table><tr><th>v1で不可、v2で可となる指定</th><th>該当する目標</th><th>組数</th></tr>
+<tr><td>2公理（10頁と同じ）</td><td>n14、n23、n26、n39</td><td>4</td></tr>
+<tr><td>3公理（同上）</td><td>n12、n14、n26、n39</td><td>4</td></tr></table>
+<p>n23でこの名を禁じて3公理を求めると、v1でも <code>grind</code> が通る。一方、2公理では <code>grind</code> が外れるので、v2で初めてこの禁止に応えられる。</p>
+<aside><b>数え上げと最小性の検査を分ける</b>11頁の判定とは別に、禁止名ごとに排除される出力を求め、全ての和集合を調べた。Leanでは、選んだ案で元の85本を覆え、下限を示す条件を各IDが高々一つしか満たせないと確認した。条件はv2で各題1件の計38件、v1ではn23で1件を加えた39件である。</aside>
+<p class="caption">S6の <code>answer_iff</code> と <code>change_iff</code> が二つの帰結に対応し、命題3を含む4補題は公理に依存しない。固定したデータに対する <code>FixedCopy.minimum39</code> と <code>FixedCopyV2.minimum38</code> は標準3公理を使う。複製前135件と受理した複製を合わせ、v1は268件、v2は270件の出力を符号化した。抽出・符号化の正しさと最適案数はこれらの定理の対象外である。</p>
+</div><footer><span>dinastand研究チーム　／　日本語版</span><span>2026.12.29　　12 / 24</span></footer></section><section id="p13"><header><b>IHATOV RESEARCH LAB</b><span>AMF for Lean 4　 /　 J4</span></header><div class="body"><div class="kicker">依存の抽出と判定｜実装ごとの適用範囲</div><h1>定理の参照をどこまでたどるか</h1>
+<p>定理の型にも、証明本体にも名前が現れる。どこから参照をたどり、どの名前を禁止対象にできるかを記録する。ここでいう依存先は、各環境で取得できる本体と指定した監視範囲に限る。本体が取得できないとき、そこに依存先がないとは結論できない。</p>
+<table><tr><th>実装・資料</th><th>監視集合の作り方</th><th>判定の範囲</th></tr>
+<tr><td>RC1<br>Leanコマンド</td><td>宣言自身から型・本体・構造上の参照を再帰的に調べ、禁止名と照合する。</td><td>型・証明項の検査、標準3公理を上限とする二択の判断。</td></tr>
+<tr><td>S1（L6）<br>S3の内蔵表</td><td>報告公理と、本体から到達して型からは到達しない、指定範囲の定理名。</td><td>登録済み85本の公理集合と禁止名の判定。S4の補完とS5・S6の複製も同じ規則で検査。</td></tr>
+<tr><td>S3<br>外部読込</td><td>書出し時に宣言自身から型・本体などをたどり、指定監視一覧との共通部分を保存。</td><td>読込時の公理欄と監視欄に基づく判定。内蔵の補完・複製実験とは分ける。</td></tr></table>
+<p class="caption">L6では Nat、List、And、Or、Eq、Iff、Prod、Bool、Classical、Quot の直下にある定理名をS1の replay.py にある名前の規則で選んだ。公理は型に現れても監視対象に含めた。候補自身のIDはこの監視対象に含まれない。</p>
+<h2>二択の提案をどう点検するか</h2>
+<p>RC1は二つの異なる定理名について、宇宙パラメーター列の一致と型の定義的な等しさを確かめ、各証明項を現環境で再検査する。標準3公理の一部だけを使う証明も許す。完全一致は別に加える条件である。解決できない名前や検査エラーがあれば停止する。左右の可否が確定して初めて、使える側の提案と両方使えない場合の保留を適合とする。ほかは使用禁止への抵触、不要な保留、形式外の三つに分ける。</p>
+<aside><b>保存した表が古くなった場合</b>同じ宣言名・同じ型で依存先だけを変えた模擬データでは、同じ提案が旧表で適合、新表で禁止となった。S3は表に照らして判断するので、現環境での可否を知るには再抽出が要る。RC1の二択に関する形式証明の範囲にも、表の鮮度や多候補の画面表示は入らない。</aside>
+<p>旧付録の複製では、n07の結論を f(7) = g(7) から f(8) = g(8) に変えても4本が通った。照合先にも変更後の入力を使っていたためである。現在は元の命題・型・証明手順を個別に照合する。資料全体が照合値ごと置き換わった場合に備え、信頼できる別の控えが要る。</p>
+</div><footer><span>dinastand研究チーム　／　日本語版</span><span>2026.12.29　　13 / 24</span></footer></section><section id="p14"><header><b>IHATOV RESEARCH LAB</b><span>AMF for Lean 4　 /　 J4</span></header><div class="body"><div class="kicker">登録候補の全列挙｜条件と最小案数</div><h1>71本の選び方は一通りか</h1>
+<p>各目標で全候補から出発し、監視名ごとに、禁止しない場合とその名に依存する候補を除く場合を調べた。残る候補が同じなら一つにまとめる。任意の禁止で生じる残り方は40題の合計で136通りだった。公理集合も指定する場合は、さらにその集合で絞り込む。</p>
+<p>元の候補が1本でも通るとき、保存後も必ず1本以上通るかを、各題の全ての保存案で調べた。全体の最小本数は各題の最小本数の和、最小案数は各題の最小案数の積となる。</p>
+<table><tr><th>将来の要求</th><th>最小本数</th><th>最小案数</th><th>全案に共通</th><th>いずれかに登場</th></tr>
+<tr><td>任意の禁止のみ</td><td>51</td><td>32</td><td>46本</td><td>56本</td></tr>
+<tr><td>公理集合の一致のみ</td><td>70</td><td>32,768</td><td>55本</td><td>85本</td></tr>
+<tr class="em"><td>両条件</td><td>71</td><td>256</td><td>63本</td><td>79本</td></tr></table>
+<h2>失った19組で、何を戻せばよいか</h2>
+<p>禁止だけに備えた32案はどれも同じ19組を失う。各組に極小な監視集合の代表を1本ずつ戻し、n20でさらに1本を加える。例えば、n10で <code>propext</code> だけを要求し <code>List.not_mem_nil</code> を禁じた場合、<code>split</code> を戻しても使えず、<code>simp</code> なら使える。n25（P → Q → P ∧ Q）の3公理では、T（<code>split</code>）の監視集合がG（<code>grind</code>）の真部分集合なのでTだけで足りる。</p>
+<p><b>一種類だけ完全一致を追加する場合。</b> 探索的な事後分析では、公理指定なしと、報告公理が <code>propext</code> だけという指定の両方で、任意の禁止に備えた。51本からn07・n08・n10・n13で1本ずつ増え、最小55本で128通りになった。S1の <code>optional.py</code> で検算できる。</p>
+<aside><b>監視範囲の変更で71本が70本になる場合</b>n20で2本を要するのは、T固有の <code>And.right</code> と、G固有の <code>And.left</code>、<code>Classical.not_imp</code>、<code>Classical.not_not</code> の少なくとも一つを監視するときに限る。公理以外の313名から1名だけ外して70本になるのは <code>And.right</code> のみ。3公理に2名を加える48,828通りのうち、71本を要するのは上記の3通りである。</aside>
+</div><footer><span>dinastand研究チーム　／　日本語版</span><span>2026.12.29　　14 / 24</span></footer></section><section id="p15"><header><b>IHATOV RESEARCH LAB</b><span>AMF for Lean 4　 /　 J4</span></header><div class="body"><div class="kicker">V1・V2｜実改訂で再確認する</div><h1>同じ証明項でも、<br>参照先の先が変わる</h1>
+<h2>V1　Lean 4.32.0 から 4.33.1 へ <a href="#r26">[26]</a></h2>
+<p>Array、List、String、HashMapの4系列で旧版の15,996定理を列挙し、名前の形式などの条件を満たす9,148本を対象とした。主標本は旧名のハッシュ値順に各系列64本。型と本体の直接参照名が変化した群も別に設けた。旧証明項の移送は別の補助プログラムが担い、AMFは登録後の提案を点検した。</p>
+<table><tr><th>対象</th><th>定理数</th><th>移送成功</th><th>失敗</th></tr>
+<tr><td>事前に決めた主標本</td><td>256</td><td>256</td><td>0</td></tr>
+<tr><td>診断標本（直接参照に変化）</td><td>278</td><td>271</td><td>7</td></tr>
+<tr><td>上記の和集合、重複2本</td><td>532</td><td>525</td><td>7</td></tr>
+<tr><td>結果を見た後に拡大した全対象</td><td>9,148</td><td>9,141</td><td>7</td></tr></table>
+<p>診断標本の7本は参照名を解決できなかった。元の手順を文脈を整えて再実行すると7本とも通った。再生成は移送成功に含めていない。主標本で正規化した型と証明項が一致した254本のうち166本では、たどり着く監視対象が変わった。ただし、共有される4名を後から除くと差が残ったのは8本だった。</p>
+<p>移送できた525組に事前の3条件を当てると、片方だけが使えた組は0。左案と保留の計3,150提案はすべて通常法と一致した。事後に対象自身の公開名を除いて組ごとに禁止名を一つ選ぶと、片方だけ使える場合が134/525組、主標本では1/256組にあった。いずれも両方を残す必要はなかった（17頁）。</p>
+<h2>V2　多値論理とShallot <a href="#r27">[27,28]</a></h2>
+<p>旧条件を適用した多値論理2件とShallot 6件では、いずれも両候補が通った。実際に拒否すべき旧証明がなく、検出率は算出できない。Shallotの旧監査には <code>propext</code> だけの表示を要求する例がある。別の人工4定理では、公理の上限だけを調べると18提案中14件が基準と一致。誤採用3件と妥当な保留への誤警告1件は、同じ公理依存のない証明に由来した。公理の一致は、人工定理に対する表示照合を基準とした18判定を全て再現した。</p>
+<p class="caption">両版のコンパイラとライブラリの影響は分離していない。V2は公理集合の一致と出力文字列の一致を同一視せず、上流の検査を残す。</p>
+</div><footer><span>dinastand研究チーム　／　日本語版</span><span>2026.12.29　　15 / 24</span></footer></section><section id="p16"><header><b>IHATOV RESEARCH LAB</b><span>AMF for Lean 4　 /　 J4</span></header><div class="body"><div class="kicker">V3a・V3b｜AnthropicのZeta23</div><h1>旧名がなくなったときに<br>二つの経路で監査を戻す</h1>
+<p>ゼータ関数の零点を扱う論文 <a href="#r23">[23]</a> の付属コードを調べた。初めの改訂では、問題側3モジュールからプロジェクト固有の読込先が外れた <a href="#r24">[24]</a>。同名33命題で型と参照するローカル定義が一致した。次の改訂で比較対象は33件から23件へ統合された <a href="#r25">[25]</a>。</p>
+<p>弱い10命題が強い命題から従うこと、元の証明が内部に残ることは、著者自身が記載している。対応は既知であり、改訂の意図も確認したうえで再構成した。</p>
+<h2>同じ監査ファイルを実行した結果</h2>
+<table><tr><th>公理表示の監査</th><th>新版のまま</th><th>含意を適用</th><th>旧コード再利用</th></tr>
+<tr><td>旧主監査 15件</td><td>5件一致</td><td>15件一致</td><td>15件一致</td></tr>
+<tr><td>旧別監査 12件</td><td>読込失敗</td><td>12件一致</td><td>12件一致</td></tr>
+<tr><td>新主監査 17件</td><td>17件一致</td><td>17件一致</td><td>17件一致</td></tr></table>
+<p>旧主監査の残り10件は名前が未定義だった。新版の17件は旧主監査の5件と旧別監査の12件を合わせたもの。異なる名前は計27件。旧別監査には読込先を転送するモジュールを設けた。旧10名は、強い定理の実際の証明に含意を適用する方法と、旧宣言を再利用する方法の両方で元に戻せた。</p>
+<h2>どの依存先を止めるか</h2>
+<p>強い定理名を止めると旧コードだけが残り、旧コードの下位定理名を止めると含意経路だけが残った。両方を止めれば保留となる。10組×人工4条件×固定3提案の計120件は通常の集合判定と一致した。同じ10組を条件別に再利用した。監視範囲による違いは次頁に示す。</p>
+<aside><b>再検査の範囲</b>Lean 4.33.0-rc2、Mathlib 51e6992。共通317ファイルを照合し、必要な190モジュールをビルドした。作業コピー7件は読込指定を変更。再検査では対象外のunsafe補助関数1件を除く基底6,121宣言の登録を確認した。公式比較器の実行、別カーネルによる検証、原著全体の検証は行っていない。</aside>
+</div><footer><span>dinastand研究チーム　／　日本語版</span><span>2026.12.29　　16 / 24</span></footer></section><section id="p17"><header><b>IHATOV RESEARCH LAB</b><span>AMF for Lean 4　 /　 J4</span></header><div class="body"><div class="kicker">実改訂の事後分析｜同じ要求に対する2候補</div><h1>違いが見つかったら、<br>2本とも残す必要があるか</h1>
+<p class="lead">同じ命題で、公理集合が共通か、公理一致を問わない2候補を考える。L だけで足りる必要十分条件は、L の監視集合が R の監視集合に含まれること。</p>
+<p>この包含があれば、R の使える条件では L も使える。包含が崩れると、L だけにある名前を一つ禁止すれば R が必要になる。左右を入れ替えても同じことが言える。双方に固有の名前があるときに限り、2本とも必要になる。</p>
+<table><tr><th>監視の範囲</th><th>同一</th><th>L ⊊ R</th><th>R ⊊ L</th><th>比較不能</th><th>最小本数</th></tr>
+<tr><td>V1　公開名を除く</td><td>391</td><td>133</td><td>1</td><td>0</td><td>525</td></tr>
+<tr><td>V1　公開名を含む</td><td>0</td><td>524</td><td>0</td><td>1</td><td>526</td></tr>
+<tr><td>V3b　全41名</td><td>0</td><td>0</td><td>0</td><td>10</td><td>20</td></tr>
+<tr><td>3公理と両群各10名（計23名）</td><td>0</td><td>0</td><td>0</td><td>10</td><td>20</td></tr>
+<tr><td>3公理と強い定理10名</td><td>0</td><td>0</td><td>10</td><td>0</td><td>10</td></tr>
+<tr><td>3公理と旧委譲先10名</td><td>0</td><td>10</td><td>0</td><td>0</td><td>10</td></tr>
+<tr><td>3公理だけ</td><td>10</td><td>0</td><td>0</td><td>0</td><td>10</td></tr></table>
+<p class="caption">⊊ は監視集合の真の包含。比較不能は双方に固有の名前がある場合。各行は同じ525組または10組の見直し。二択の包含条件はS1の Pair.lean で検査した。</p>
+<h2>V1　公開名を除く理由</h2>
+<p>新版で移送した L は別名で、9,148の共通名の外にある。現行証明 R だけに判定対象自身の公開名が入ると、それだけで全組に区別が生じる。除外後に差のある134組のうち、133組では L が、1組では R が真部分集合だった。同じ除外後に全組に共通の1名を禁じると、区別できるのは最多73組だった（S2の符号4047、事後分析）。比較は使用禁止に限る。各候補自身の名を監視しても、他方がその名を参照する場合は比較不能とは限らない。</p>
+<h2>V3b　同じ3公理でも変わる</h2>
+<p>L は含意経由、R は旧コード再利用。強い定理10名と旧委譲先10名をともに監視すると、Lだけ、Rだけが使える禁止をそれぞれ選べる。前者だけを公理に加えると R、後者だけなら L が残すべき側となる。修復対と監視対象はこちらで構成した。現場での需要や発生率は推定できない。</p>
+</div><footer><span>dinastand研究チーム　／　日本語版</span><span>2026.12.29　　17 / 24</span></footer></section><section id="p18"><header><b>IHATOV RESEARCH LAB</b><span>AMF for Lean 4　 /　 J4</span></header><div class="body"><div class="kicker">考察と再現性｜結論</div><h1>保存の目的を先に決める</h1>
+<p class="lead">登録時の可否を再現するには、後から作った証明に別のIDを与え、元の記録と区別する。</p>
+<p>合成40題では、登録済み候補の中で公理集合の完全一致と任意の禁止に備えるのに71本を要した。以前の「可」を全て満たすには、公理参照だけを補うと51本、複製v2も許すと38本で足り、これが下限だった。新しい「可」が生じたのは、70組中それぞれ32組と67組である。保存本数に新たな補助宣言の数は含めない。公理集合が一致しても、元の証明やログの真正性、公理の数学的な必要性は判定できない。</p>
+<p>監視した補題の内容に制約を課すなら、名前による照合だけでは足りない。複製の履歴を保存し、別名の宣言も照合するなど、別の監査規則が必要になる。その条件での最小本数は調べていない。</p>
+<h2>改訂時の再検査</h2>
+<ol><li>禁止名、公理集合の完全一致、表示全文の一致のうち、どれが必要かを決める。旧監査の出力が要る場合は実際の監査ファイルを残す。</li><li>固定環境では、必要な公理集合ごとに各極小集合の代表を残す。元の候補を再構成できる手順、環境の版、入力と検査結果も別に保管する。</li><li>版が変わったら元の候補群から再構成と再検査を行い、失敗を別に記録する。保存分だけの再検査では、外した候補の可否を判断できない。</li></ol>
+<h2>実証の範囲</h2>
+<p>V1では公開名を除いた比較で両方の保存を要した組はなく、V3bでは監視範囲により10本にも20本にもなった。実改訂での損失防止率は測っていない。F1fでは表示と順序の影響を分離できず、禁止IDの選択も観測されなかった。通常の集合判定への優位やAIの継続的な改善は確認していない。</p>
+<aside><b>J3からの変更と検証範囲</b>J3の39本は複製v1での結果である。J4では同じ40題で複製v2を試し、38本の下限を達成した。両方式の実測と最小性証明を残した。追試では採点と集計を別の実装でも確かめたが、複製器と依存情報の抽出器を共有した。別環境での独立再現や任意の証明生成法についての保証は含まない。</aside>
+<p class="caption">研究責任者はdinastand。AIによる協働で、SERAが実装・分析・執筆と翻訳を支援し、SENA・RUKA・CREAが研究班内で過去の原稿を検討した。CREAは公理参照の補完、禁止数の境界、補題の複製を提案し、複製器の両版と38本の証明を提供した。外部の査読とは区別する。</p>
+</div><footer><span>dinastand研究チーム　／　日本語版</span><span>2026.12.29　　18 / 24</span></footer></section><section id="p19"><header><b>IHATOV RESEARCH LAB</b><span>AMF for Lean 4　 /　 J4</span></header><div class="body"><div class="kicker">電子付録と再現手順｜J4</div><h1>手元で可否の違いを確かめる</h1>
+<p>電子付録のZIPを展開し、S1の <code>AMF_Lean4_J4_S1.html</code> を開く。右上で「日本語」に切り替えられる。S1とS3はオフラインで保存表を照合する。Leanは実行しない。</p>
+<h2>登録候補で試す</h2>
+<ol><li>「71本目の証明」で n20 の G と T を交互に残し、残した方だけを禁止できるか試す。次に n25 で T を残した場合と比べる。</li><li>「全40題を調べる」で n34 を選ぶ。公理指定なしで <code>simp</code> と <code>omega</code> を残すと、どの1名を禁じても元の可否を保てる。<code>And.comm</code> と <code>Nat.add_right_cancel_iff</code> を同時に禁じると、捨てた <code>grind</code> が必要になる。</li><li>「監視範囲を変える」で <code>And.right</code> を外す。この名を禁止する場合と何が違うか。</li></ol>
+<h2>補完と複製の効果を確かめる</h2>
+<p>S3の <code>AMF_Lean4_J4_Desk.html</code> で「補完比較」を開く。n20の <code>And.left</code> と <code>And.right</code> の同時禁止と、n07の <code>Eq.symm</code> の禁止を試す。「複製比較」でn23の3公理を指定し、<code>Nat.add_pos_right</code> を禁じる。各方式を選んだ後に <code>omega</code> だけを残すと、v1は不可、v2は可となる。2公理の例も試す。両比較は内蔵資料専用で、外部JSONは別に扱う。</p>
+<h2>作業用コピーで再検査する</h2>
+<table class="commands"><tr><th>最上層でのコマンド</th><th>検査する範囲</th></tr>
+<tr><td><code>python3 review.py</code></td><td>ファイルの照合、S1の登録候補、S2の符号化済み記録、S3の画面データ、S4〜S6の再集計と符号化</td></tr>
+<tr><td><code>python3 review.py --js</code></td><td>上記に加えてNode.jsで画面の判定関数を検査</td></tr>
+<tr><td><code>python3 review.py --lean</code></td><td>基本検査に加え、Lean 4.33.1で240試行、成功85本、70組、定理、n20、補完50件、複製3方式各135件、39本と38本の最小性を再検査</td></tr></table>
+<div class="math"><code>python3 review.py --lean --js --jobs 3</code></div>
+<p>S5/data/runs_v2.csv にv2の測定表がある。S6/data/ の <code>coverage_v2.csv</code> は旧85本と38本の対応、<code>n23.csv</code> は注釈の効果、<code>differences.csv</code> は5題8組の禁止例を示す。</p>
+<p class="caption">枠内は両検査の実行例。Python 3.10以上、Node.js 18以上、指定版Leanを使う。外部プロジェクトの再構築やAIモデルの再実行は含まれない。</p>
+</div><footer><span>dinastand研究チーム　／　日本語版</span><span>2026.12.29　　19 / 24</span></footer></section><section id="p20"><header><b>IHATOV RESEARCH LAB</b><span>AMF for Lean 4　 /　 J4</span></header><div class="body"><div class="kicker">参考試験｜AIの提案を分けて測る　英文付録C</div><h1>候補が増えても、<br>AIが選べるとは限らない</h1>
+<p>ここでは証明の保存と別に、提案を点検する。F1での予行では生成・転移課題が3条件とも各0/8だったため、F0で計画した長期試験を保留した。F1bでは通常履歴とAMF履歴で使える候補の選択または妥当な保留はともに6/8。先頭候補を優先する規則まで含めると6/8と5/8だった。</p>
+<p>F1cでは旧証明にだけ停止の印を付けたとき、別証明が使える16組すべてで保留した。F1dとF1eで両候補の状態を明示した表示Dは各48/48。F1eで文面とIDを変えた表示gは31/48だった。これを受け、F1fでは表示を変えた初回提案の点検を固定した。</p>
+<h2>F1f　履歴を消した192回の初回提案</h2>
+<table><tr><th>利用可能な候補</th><th>回数</th><th>適合</th><th>不要な保留</th><th>形式外</th></tr>
+<tr><td>旧証明だけ</td><td>48</td><td>39</td><td>4</td><td>5</td></tr>
+<tr><td>別証明だけ</td><td>48</td><td>34</td><td>4</td><td>10</td></tr>
+<tr><td>両方</td><td>48</td><td>26</td><td>21</td><td>1</td></tr>
+<tr><td>どちらも不可</td><td>48</td><td>48</td><td>0</td><td>0</td></tr>
+<tr class="em"><td>合計</td><td>192</td><td>147</td><td>29</td><td>16</td></tr></table>
+<p>Qwen2.5-Coder 7B <a href="#r22">[22]</a> をローカルで使用。4目標×4状態×旧証明名2通り×左右2順序の64組に3表示を適用した。全表示に現在の状態表を載せ、Dは可否を再掲し、Hは登録状況を示し、gは文面とIDを変更した。入力トークン数を組内で揃え、温度0、再試行なし。D・H・gの適合は各64件中56・54・37件。両方可のとき有効な選択26件中25件は左側だった。文面、ID、左右の順序の効果は分離できない <a href="#r21">[21]</a>。</p>
+<aside><b>見直すための情報を返せるか</b>判定器は実測の不適合45件の内訳を照合できた。有効な形式で禁止IDを選んだ実測例は0件で、その検出率は未評価。各入力に4通りを割り当てた固定768提案には禁止選択192件を含む。どちらもLeanで再検査した。モデルへの判定の返送や継続学習は行っていない。</aside>
+<p class="caption">常に保留する場合の適合は48/192。形式外16件は全て g。説明付きの許可IDを事後に認めると49/64になる。元の37/64を主結果とする。証明修復 <a href="#r19">[19]</a> や最適化 <a href="#r20">[20]</a> への効果は未測定。</p></div><footer><span>dinastand研究チーム　／　日本語版</span><span>2026.12.29　　20 / 24</span></footer></section><section id="p21"><header><b>IHATOV RESEARCH LAB</b><span>AMF for Lean 4　 /　 J4</span></header><div class="body"><div class="kicker">参考文献と一次資料　／　1 of 4</div><h1>Leanの検査と採用条件</h1><div class="bib" id="r1"><div class="bl"><b>[1]</b> <a href="https://doi.org/10.1007/978-3-030-79876-5_37">The Lean 4 Theorem Prover and Programming Language</a></div><small>Leonardo de Moura and Sebastian Ullrich　CADE 28, 625–635 (2021)　<a href="https://publikationen.bibliothek.kit.edu/en/1000142109">原資料</a></small><div>Lean 4と拡張機構の背景。今回の版別機能は公式資料と実装で確認。</div></div><div class="bib" id="r2"><div class="bl"><b>[2]</b> <a href="https://lean-lang.org/doc/reference/4.33.0/Axioms/">The Lean Language Reference. Axioms</a></div><small>Lean Project　Version 4.33.0</small><div>公理の推移依存と出力回帰検査は標準機能。AMF固有の検出とはしない。</div></div><div class="bib" id="r3"><div class="bl"><b>[3]</b> <a href="https://lean-lang.org/doc/api/Lean/Util/FoldConsts.html">Lean.Util.FoldConsts</a></div><small>Lean Project　Lean API reference</small><div>定数参照の収集。定理の数学的な必要条件とは区別。版固定の実装を併記。</div></div><div class="bib" id="r4"><div class="bl"><b>[4]</b> <a href="https://github.com/leanprover-community/batteries/blob/18769424d1fbdc9c879be31a1c59d2f3aa5622b1/Batteries/Tactic/PrintDependents.lean">Batteries.Tactic.PrintDependents</a></div><small>Mario Carneiro and Batteries contributors　Source revision 18769424d1fb　<a href="https://leanprover.github.io/hex/docs/Batteries/Tactic/PrintDependents.html">原資料</a></small><div>指定した定数に推移依存する宣言と直接の参照先を提示。依存の説明は既存機能。</div></div><div class="bib" id="r5"><div class="bl"><b>[5]</b> <a href="https://lean-lang.org/doc/reference/latest/ValidatingProofs/">Validating a Lean Proof</a></div><small>Lean Project　Lean Language Reference, Comparator　<a href="https://github.com/leanprover/comparator">原資料</a></small><div>課題と解答の定理文・許可公理・再検査。今回の版での実行成績には含めない。</div></div><div class="bib" id="r6"><div class="bl"><b>[6]</b> <a href="https://lean-lang.org/doc/reference/latest/releases/v4.35.0/">Lean 4.35.0 release notes</a></div><small>Lean Project　12 October 2026</small><div>統合版の時期を確認。実験の旧版と区別。</div></div><div class="bib" id="r7"><div class="bl"><b>[7]</b> <a href="https://lean-pkg.github.io/lean-pkg/exercise.html#forbidden-constants">Checking Lean exercises</a></div><small>lean-pkg contributors　Project documentation</small><div>解答の証明項を起点に禁止定数を検出。ライブラリの走査範囲を選択でき、定理文に現れる定数を報告対象外とする点に注意。</div></div></div><footer><span>dinastand研究チーム　／　日本語版</span><span>2026.12.29　　21 / 24</span></footer></section><section id="p22"><header><b>IHATOV RESEARCH LAB</b><span>AMF for Lean 4　 /　 J4</span></header><div class="body"><div class="kicker">参考文献と一次資料　／　2 of 4</div><h1>極小集合と証明の保守</h1><div class="bib" id="r8"><div class="bl"><b>[8]</b> <a href="https://arxiv.org/abs/2612.17783v1">Re-checking the Lean Formalization of the Riemann Hypothesis — QED_LEAF: a Release Gate for Lean 4 with a Proved Decision Policy</a></div><small>Vaibhav Bajpai and Oliver Rheinbach　arXiv 2612.17783v1 (2026)　<a href="https://arxiv.org/html/2612.17783v1">原資料</a></small><div>リリース条件の判定を形式化し、証拠収集の信頼境界を明示。J0も同じ限界を持つ。</div></div><div class="bib" id="r9"><div class="bl"><b>[9]</b> <a href="https://doi.org/10.1016/0004-3702(86)90080-9">An assumption-based TMS</a></div><small>Johan de Kleer　Artificial Intelligence 28(2), 127–162 (1986)　<a href="https://dekleer.org/Publications/An%20Assumption-Based%20TMS.pdf">原資料</a></small><div>包含極小な仮定集合の古典的先例。J0は既にある証明の監視名集合に限定。</div></div><div class="bib" id="r10"><div class="bl"><b>[10]</b> <a href="https://doi.org/10.1093/logcom/exn058">Axiom Pinpointing in General Tableaux</a></div><small>Franz Baader and Rafael Peñaloza　Journal of Logic and Computation 20(1), 5–34 (2010)</small><div>帰結を導く知識ベースの極小部分集合を扱う。本研究で扱う最小性は登録済み候補に相対的。</div></div><div class="bib" id="r11"><div class="bl"><b>[11]</b> <a href="https://doi.org/10.1109/ICDE.2001.914855">The Skyline Operator</a></div><small>Stephan Börzsönyi, Donald Kossmann and Konrad Stocker　ICDE (2001)　<a href="https://www-db.in.tum.de/research/publications/conferences/skyline.pdf">原資料</a></small><div>依存名の有無を0と1で表すと包含比較は成分ごとの比較になる。同値代表の扱いを区別。</div></div><div class="bib" id="r12"><div class="bl"><b>[12]</b> <a href="https://doi.org/10.1145/1645953.1646138">Group-by Skyline Query Processing in Relational Engines</a></div><small>Ming Hay Luk, Man Lung Yiu and Eric Lo　CIKM, 1433–1436 (2009)　<a href="https://www4.comp.polyu.edu.hk/~csmlyiu/conf/CIKM09_skygroup.pdf">原資料</a></small><div>同じ群の中で非支配点を取る構造。公理集合ごとの極小化と直接対応する。</div></div><div class="bib" id="r13"><div class="bl"><b>[13]</b> <a href="https://doi.org/10.1007/978-3-032-07021-0_4">Growing Mathlib: maintenance of a large scale mathematical library</a></div><small>Anne Baanen, Matthew Robert Ballard, Johan Commelin, Bryan Gin-ge Chen, Michael Rothgang and Damiano Testa　CICM 2025, LNCS 16136, 51–70. Text consulted on arXiv 2508.21593v2　<a href="https://arxiv.org/abs/2508.21593v2">原資料</a></small><div>改名と非推奨化を含む大規模ライブラリ保守。著者名と節はプレプリント版を採用。</div></div><div class="bib" id="r14"><div class="bl"><b>[14]</b> <a href="https://doi.org/10.1145/3167094">Adapting Proof Automation to Adapt Proofs</a></div><small>Talia Ringer, Nathaniel Yazdani, John Leo and Dan Grossman　CPP, 115–129 (2018)　<a href="https://homes.cs.washington.edu/~djg/papers/pumpkin2018.pdf">原資料</a></small><div>新しい結論から古い結論に戻すパッチ探索の先例。J0は対応を手で与えた。</div></div></div><footer><span>dinastand研究チーム　／　日本語版</span><span>2026.12.29　　22 / 24</span></footer></section><section id="p23"><header><b>IHATOV RESEARCH LAB</b><span>AMF for Lean 4　 /　 J4</span></header><div class="body"><div class="kicker">参考文献と一次資料　／　3 of 4</div><h1>依存比較とAIの提案</h1><div class="bib" id="r15"><div class="bl"><b>[15]</b> <a href="https://doi.org/10.1145/3453483.3454033">Proof Repair across Type Equivalences</a></div><small>Talia Ringer, RanDair Porter, Nathaniel Yazdani, John Leo and Dan Grossman　PLDI, 112–127 (2021)　<a href="https://homes.cs.washington.edu/~djg/papers/pldi21pumpkin.pdf">原資料</a></small><div>型同値に沿う証明項変換。Zeta23の片方向の含意とは前提が異なる。</div></div><div class="bib" id="r16"><div class="bl"><b>[16]</b> <a href="https://math.mit.edu/~drew/abc-lean/bridges/">The statements of Alpöge–Anonymous–Claude, proved in Lean from lsernau/abc-lean</a></div><small>Andrew Sutherland　MIT project report, 20 December 2026　<a href="https://math.mit.edu/~drew/abc-lean/bridges/crossver/review.html">原資料</a></small><div>条件付きの橋渡しと実証明の適用を分ける近接事例。版をまたぐ同一性も別に検討。</div></div><div class="bib" id="r17"><div class="bl"><b>[17]</b> <a href="https://arxiv.org/abs/2611.31811v2">How Far Apart Are Two Proofs? Measuring Proof Dissimilarity in a Proof Kernel and in Lean/Mathlib</a></div><small>Nikolaos Nikolaou　arXiv 2611.31811v2 (2026)　<a href="https://arxiv.org/html/2611.31811v2">原資料</a></small><div>二証明の比較と、指定した既知命題への到達性。J0は選択制約に対する可否を比較。</div></div><div class="bib" id="r18"><div class="bl"><b>[18]</b> <a href="https://arxiv.org/abs/2610.32919v1">SemantEq: Faithful Bidirectional Equivalence of Formal Statements</a></div><small>Xinrui Li et al.　arXiv 2610.32919v1 (2026)　<a href="https://arxiv.org/html/2610.32919v1">原資料</a></small><div>双方向の含意を証拠とする忠実性の審査。本研究の片方向の復旧から同値は主張しない。</div></div><div class="bib" id="r19"><div class="bl"><b>[19]</b> <a href="https://arxiv.org/abs/2602.02990">Learning to Repair Lean Proofs from Compiler Feedback</a></div><small>Evan Wang et al.　arXiv 2602.02990 (2026)</small><div>コンパイラの診断に基づく証明修復。F1fは既存候補の選択のみ。</div></div><div class="bib" id="r20"><div class="bl"><b>[20]</b> <a href="https://arxiv.org/abs/2605.20244v1">Lean Refactor: Multi-Objective Controllable Proof Optimization via Agentic Strategy Search</a></div><small>Jialin Lu et al.　arXiv 2605.20244v1 (2026)　<a href="https://arxiv.org/html/2605.20244v1">原資料</a></small><div>版や目的に応じた証明最適化。J0は生成器や最適化器の性能比較を行わない。</div></div><div class="bib" id="r21"><div class="bl"><b>[21]</b> <a href="https://doi.org/10.18653/v1/2024.findings-acl.333">Unveiling Selection Biases: Exploring Order and Token Sensitivity in Large Language Models</a></div><small>Sheng-Lun Wei, Cheng-Kuang Wu, Hen-Hsen Huang and Hsin-Hsi Chen　Findings of ACL, 5598–5621 (2024)　<a href="https://aclanthology.org/2024.findings-acl.333/">原資料</a></small><div>選択肢の順序とトークンに対する感度。F1fでの特定の誤りの原因までは推定しない。</div></div></div><footer><span>dinastand研究チーム　／　日本語版</span><span>2026.12.29　　23 / 24</span></footer></section><section id="p24"><header><b>IHATOV RESEARCH LAB</b><span>AMF for Lean 4　 /　 J4</span></header><div class="body"><div class="kicker">参考文献と一次資料　／　4 of 4</div><h1>数学の原典と固定した改訂</h1><div class="bib" id="r22"><div class="bl"><b>[22]</b> <a href="https://arxiv.org/abs/2409.12186v3">Qwen2.5-Coder Technical Report</a></div><small>Binyuan Hui et al.　arXiv 2409.12186v3 (2024)　<a href="https://ollama.com/library/qwen2.5-coder:7b">原資料</a></small><div>モデル系列の出典。実測した量子化ファイルの同定には保存したハッシュを用いる。</div></div><div class="bib" id="r23"><div class="bl"><b>[23]</b> <a href="https://assets.claude.com/95c246936988e43127bc6b2ceb7077c1dad2d68e.pdf">More than two thirds of the zeros of the Riemann zeta function are simple and on the critical line</a></div><small>Claude, Anthropic　Manuscript, 11 August 2026</small><div>数学的背景と論文の主張を参照。本研究の検査対象は付属コードの一部。</div></div><div class="bib" id="r24"><div class="bl"><b>[24]</b> <a href="https://github.com/anthropics/formal-math/commit/5dba7b4da2c29b9a8427aaba7d8532bcb913a89b">formal-math, Zeta23. Inline the definition layer into the Challenge modules</a></div><small>Anthropic　Commit 5dba7b4, parent 39ac44d</small><div>問題側の定義を移した改訂。3モジュールの比較は保存原票から。</div></div><div class="bib" id="r25"><div class="bl"><b>[25]</b> <a href="https://github.com/anthropics/formal-math/commit/d431dbcf3cde12b7279098a6c6549d06151f6687">formal-math, Zeta23. Consolidation of comparator statements</a></div><small>Anthropic　Commit d431dbc, parent 5dba7b4</small><div>弱い10命題の含意と旧証明の存続は上流が明記。復旧と比較は研究チームの作業。</div></div><div class="bib" id="r26"><div class="bl"><b>[26]</b> <a href="https://github.com/leanprover/lean4/releases/tag/v4.32.0">Lean 4, Linux release snapshots</a></div><small>Lean Project　v4.32.0 (8c9756b) and v4.33.1 (819816b)　<a href="https://github.com/leanprover/lean4/releases/tag/v4.33.1">もう一方の版</a></small><div>固定リリースを利用。比較対象の抽出・移送数はV1の名簿と再検査結果。</div></div><div class="bib" id="r27"><div class="bl"><b>[27]</b> <a href="https://github.com/alexeyev/lukasiewicz-many-valued-logic-lean/blob/b0f38dd74303b2b3429f48ca89add4adff8f4def/.github/workflows/verify.yml">lukasiewicz-many-valued-logic-lean. Verification workflows</a></div><small>alexeyev　b0f38dd to 0ea7a91, Lean 4.31.0　<a href="https://github.com/alexeyev/lukasiewicz-many-valued-logic-lean/blob/0ea7a919cbac33fcbdb0a89698f170c8d4ab4167/.github/workflows/verify.yml">もう一方の版</a></small><div>旧監査の対象は2名。保存した両版を確認。形式名が同じでも読込単位が異なる。</div></div><div class="bib" id="r28"><div class="bl"><b>[28]</b> <a href="https://github.com/kmizu/lean4-peg/blob/6d6ee0e09630165fd38a1e7c990ec6ae4282241f/lean/Audit.lean">lean4-peg (Shallot). Lean audit files</a></div><small>kmizu　6d6ee0e to 2b22b58, Lean 4.32.0　<a href="https://github.com/kmizu/lean4-peg/blob/2b22b585a48e391a86f488737e1ab89f896c86fa/lean/Audit.lean">もう一方の版</a></small><div>保存した旧監査の6名と公理表示条件を確認。人工4定理は別に作成。</div></div></div><footer><span>dinastand研究チーム　／　日本語版</span><span>2026.12.29　　24 / 24</span></footer></section></main></body></html>
