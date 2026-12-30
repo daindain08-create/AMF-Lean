@@ -1,0 +1,105 @@
+policy,goal,seed,old_survivor,t,obstruction,banned
+registered,n01,candidate_n01_grind,candidate_n01_simp,propext,no profile,-
+registered,n01,candidate_n01_simp,candidate_n01_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n07,candidate_n07_build,candidate_n07_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n07,candidate_n07_grind,candidate_n07_build,-,no profile,-
+registered,n07,candidate_n07_simp,candidate_n07_build,-,no profile,-
+registered,n07,candidate_n07_subst,candidate_n07_build,-,ban,Eq.symm
+registered,n08,candidate_n08_grind,candidate_n08_simp,propext,no profile,-
+registered,n08,candidate_n08_simp,candidate_n08_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n08,candidate_n08_split,candidate_n08_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n08,candidate_n08_subst,candidate_n08_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n10,candidate_n10_build,candidate_n10_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n10,candidate_n10_grind,candidate_n10_build,-,no profile,-
+registered,n10,candidate_n10_simp,candidate_n10_build,-,no profile,-
+registered,n10,candidate_n10_split,candidate_n10_build,-,no profile,-
+registered,n13,candidate_n13_grind,candidate_n13_simp,propext,no profile,-
+registered,n13,candidate_n13_simp,candidate_n13_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n13,candidate_n13_split,candidate_n13_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n13,candidate_n13_subst,candidate_n13_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n14,candidate_n14_grind,candidate_n14_omega,Quot.sound propext,no profile,-
+registered,n14,candidate_n14_omega,candidate_n14_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n15,candidate_n15_grind,candidate_n15_simp,propext,no profile,-
+registered,n15,candidate_n15_simp,candidate_n15_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n16,candidate_n16_build,candidate_n16_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n16,candidate_n16_grind,candidate_n16_build,-,no profile,-
+registered,n16,candidate_n16_omega,candidate_n16_build,-,no profile,-
+registered,n16,candidate_n16_subst,candidate_n16_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n17,candidate_n17_grind,candidate_n17_omega,Quot.sound propext,no profile,-
+registered,n17,candidate_n17_omega,candidate_n17_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n17,candidate_n17_split,candidate_n17_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n18,candidate_n18_grind,candidate_n18_simp,propext,no profile,-
+registered,n18,candidate_n18_simp,candidate_n18_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n20,candidate_n20_grind,candidate_n20_simp,propext,no profile,-
+registered,n20,candidate_n20_simp,candidate_n20_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n20,candidate_n20_split,candidate_n20_grind,Classical.choice Quot.sound propext,ban,And.right
+registered,n23,candidate_n23_grind,candidate_n23_omega,Quot.sound propext,no profile,-
+registered,n23,candidate_n23_omega,candidate_n23_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n25,candidate_n25_grind,candidate_n25_simp,propext,no profile,-
+registered,n25,candidate_n25_simp,candidate_n25_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n25,candidate_n25_split,candidate_n25_simp,propext,no profile,-
+registered,n26,candidate_n26_grind,candidate_n26_omega,Quot.sound propext,no profile,-
+registered,n26,candidate_n26_omega,candidate_n26_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n27,candidate_n27_grind,candidate_n27_split,propext,no profile,-
+registered,n27,candidate_n27_split,candidate_n27_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n28,candidate_n28_grind,candidate_n28_simp,propext,no profile,-
+registered,n28,candidate_n28_simp,candidate_n28_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n28,candidate_n28_split,candidate_n28_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n30,candidate_n30_grind,candidate_n30_simp,propext,no profile,-
+registered,n30,candidate_n30_simp,candidate_n30_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n30,candidate_n30_split,candidate_n30_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n31,candidate_n31_grind,candidate_n31_simp,propext,no profile,-
+registered,n31,candidate_n31_simp,candidate_n31_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n33,candidate_n33_grind,candidate_n33_simp,propext,no profile,-
+registered,n33,candidate_n33_simp,candidate_n33_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n34,candidate_n34_grind,candidate_n34_omega,Quot.sound propext,no profile,-
+registered,n34,candidate_n34_omega,candidate_n34_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n34,candidate_n34_simp,candidate_n34_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n35,candidate_n35_grind,candidate_n35_omega,Quot.sound propext,no profile,-
+registered,n35,candidate_n35_omega,candidate_n35_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n35,candidate_n35_split,candidate_n35_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n37,candidate_n37_grind,candidate_n37_simp,propext,no profile,-
+registered,n37,candidate_n37_simp,candidate_n37_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n37,candidate_n37_split,candidate_n37_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n38,candidate_n38_grind,candidate_n38_simp,propext,no profile,-
+registered,n38,candidate_n38_simp,candidate_n38_grind,Classical.choice Quot.sound propext,no profile,-
+registered,n38,candidate_n38_split,candidate_n38_simp,propext,no profile,-
+registered,n39,candidate_n39_grind,candidate_n39_omega,Quot.sound propext,no profile,-
+registered,n39,candidate_n39_omega,candidate_n39_grind,Classical.choice Quot.sound propext,no profile,-
+extend,n14,candidate_n14_grind,candidate_n14_omega,Quot.sound propext,no profile,-
+extend,n14,candidate_n14_omega,candidate_n14_grind,Classical.choice Quot.sound propext,ban,And.comm
+extend,n15,candidate_n15_grind,candidate_n15_simp,propext,no profile,-
+extend,n15,candidate_n15_simp,candidate_n15_grind,Classical.choice Quot.sound propext,ban,List.drop_left
+extend,n17,candidate_n17_grind,candidate_n17_omega,Quot.sound propext,no profile,-
+extend,n17,candidate_n17_omega,candidate_n17_split,propext,no profile,-
+extend,n17,candidate_n17_split,candidate_n17_grind,Classical.choice Quot.sound propext,ban,Nat.sub_le_iff_le_add
+extend,n23,candidate_n23_grind,candidate_n23_omega,Quot.sound propext,no profile,-
+extend,n23,candidate_n23_omega,candidate_n23_grind,Classical.choice Quot.sound propext,ban,Eq.subst
+extend,n25,candidate_n25_grind,candidate_n25_simp,propext,no profile,-
+extend,n25,candidate_n25_simp,candidate_n25_split,Classical.choice Quot.sound propext,ban,And.left
+extend,n25,candidate_n25_split,candidate_n25_simp,propext,no profile,-
+extend,n26,candidate_n26_grind,candidate_n26_omega,Quot.sound propext,no profile,-
+extend,n26,candidate_n26_omega,candidate_n26_grind,Classical.choice Quot.sound propext,ban,Nat.lt_or_gt_of_ne
+extend,n27,candidate_n27_grind,candidate_n27_split,propext,no profile,-
+extend,n27,candidate_n27_split,candidate_n27_grind,Classical.choice Quot.sound propext,ban,Nat.add_left_cancel_iff
+extend,n28,candidate_n28_grind,candidate_n28_simp,propext,no profile,-
+extend,n28,candidate_n28_simp,candidate_n28_grind,Classical.choice Quot.sound propext,ban,Eq.propIntro
+extend,n28,candidate_n28_split,candidate_n28_grind,Classical.choice Quot.sound propext,ban,Eq.propIntro
+extend,n34,candidate_n34_grind,candidate_n34_omega,Quot.sound propext,no profile,-
+extend,n34,candidate_n34_omega,candidate_n34_grind,Classical.choice Quot.sound propext,ban,And.comm
+extend,n34,candidate_n34_simp,candidate_n34_grind,Classical.choice Quot.sound propext,ban,Nat.add_right_cancel_iff
+extend,n35,candidate_n35_grind,candidate_n35_omega,Quot.sound propext,no profile,-
+extend,n35,candidate_n35_omega,candidate_n35_grind,Classical.choice Quot.sound propext,ban,Nat.lt_or_gt_of_ne
+extend,n35,candidate_n35_split,candidate_n35_grind,Classical.choice Quot.sound propext,ban,Nat.add_left_cancel_iff
+extend,n39,candidate_n39_grind,candidate_n39_omega,Quot.sound propext,no profile,-
+extend,n39,candidate_n39_omega,candidate_n39_grind,Classical.choice Quot.sound propext,ban,Nat.le_of_eq
+plain,n14,candidate_n14_grind,candidate_n14_omega,Quot.sound propext,no profile,-
+plain,n14,candidate_n14_omega,candidate_n14_grind,Classical.choice Quot.sound propext,ban,And.comm
+plain,n23,candidate_n23_grind,candidate_n23_omega,Quot.sound propext,no profile,-
+plain,n23,candidate_n23_omega,candidate_n23_grind,Classical.choice Quot.sound propext,ban,Eq.subst
+plain,n26,candidate_n26_grind,candidate_n26_omega,Quot.sound propext,no profile,-
+plain,n26,candidate_n26_omega,candidate_n26_grind,Classical.choice Quot.sound propext,ban,Nat.lt_or_gt_of_ne
+plain,n39,candidate_n39_grind,candidate_n39_omega,Quot.sound propext,no profile,-
+plain,n39,candidate_n39_omega,candidate_n39_grind,Classical.choice Quot.sound propext,ban,Nat.le_of_eq
+crea,n23,candidate_n23_grind,candidate_n23_omega,Quot.sound propext,no profile,-
+crea,n23,candidate_n23_omega,candidate_n23_grind,Classical.choice Quot.sound propext,ban,Nat.add_pos_right
