@@ -1,0 +1,86 @@
+goal,original,t,seed,action,original_size,witness_size,witness_D
+n01,candidate_n01_grind,Classical.choice Quot.sound propext,candidate_n01_simp,copy,14,3,Classical.choice Quot.sound propext
+n01,candidate_n01_simp,propext,candidate_n01_simp,copy,3,1,propext
+n02,candidate_n02_grind,Classical.choice Quot.sound propext,candidate_n02_grind,copy,30,3,Classical.choice Quot.sound propext
+n03,candidate_n03_grind,Classical.choice Quot.sound propext,candidate_n03_grind,copy,14,3,Classical.choice Quot.sound propext
+n04,candidate_n04_grind,Classical.choice Quot.sound propext,candidate_n04_grind,copy,14,3,Classical.choice Quot.sound propext
+n06,candidate_n06_grind,Classical.choice Quot.sound propext,candidate_n06_grind,copy,14,3,Classical.choice Quot.sound propext
+n07,candidate_n07_build,-,candidate_n07_build,copy,0,0,-
+n07,candidate_n07_grind,Classical.choice Quot.sound propext,candidate_n07_build,copy,14,3,Classical.choice Quot.sound propext
+n07,candidate_n07_simp,propext,candidate_n07_build,copy,3,1,propext
+n07,candidate_n07_subst,-,candidate_n07_build,copy,1,0,-
+n08,candidate_n08_grind,Classical.choice Quot.sound propext,candidate_n08_subst,copy,14,3,Classical.choice Quot.sound propext
+n08,candidate_n08_simp,propext,candidate_n08_subst,copy,3,1,propext
+n08,candidate_n08_split,propext,candidate_n08_subst,copy,3,1,propext
+n08,candidate_n08_subst,-,candidate_n08_subst,copy,1,0,-
+n09,candidate_n09_grind,Classical.choice Quot.sound propext,candidate_n09_grind,copy,16,3,Classical.choice Quot.sound propext
+n09,candidate_n09_split,Classical.choice Quot.sound propext,candidate_n09_grind,copy,16,3,Classical.choice Quot.sound propext
+n10,candidate_n10_build,-,candidate_n10_build,copy,0,0,-
+n10,candidate_n10_grind,Classical.choice Quot.sound propext,candidate_n10_build,copy,16,3,Classical.choice Quot.sound propext
+n10,candidate_n10_simp,propext,candidate_n10_build,copy,5,1,propext
+n10,candidate_n10_split,propext,candidate_n10_build,copy,6,1,propext
+n11,candidate_n11_grind,Classical.choice Quot.sound propext,candidate_n11_grind,copy,14,3,Classical.choice Quot.sound propext
+n12,candidate_n12_grind,Classical.choice Quot.sound propext,candidate_n12_grind,copy,266,3,Classical.choice Quot.sound propext
+n13,candidate_n13_grind,Classical.choice Quot.sound propext,candidate_n13_subst,copy,14,3,Classical.choice Quot.sound propext
+n13,candidate_n13_simp,propext,candidate_n13_subst,copy,3,1,propext
+n13,candidate_n13_split,propext,candidate_n13_subst,copy,3,1,propext
+n13,candidate_n13_subst,-,candidate_n13_subst,copy,1,0,-
+n14,candidate_n14_grind,Classical.choice Quot.sound propext,candidate_n14_omega,copy,174,3,Classical.choice Quot.sound propext
+n14,candidate_n14_omega,Quot.sound propext,candidate_n14_omega,copy,191,2,Quot.sound propext
+n15,candidate_n15_grind,Classical.choice Quot.sound propext,candidate_n15_simp,copy,216,3,Classical.choice Quot.sound propext
+n15,candidate_n15_simp,propext,candidate_n15_simp,copy,5,1,propext
+n16,candidate_n16_build,-,candidate_n16_build,copy,0,0,-
+n16,candidate_n16_grind,Classical.choice Quot.sound propext,candidate_n16_build,copy,264,3,Classical.choice Quot.sound propext
+n16,candidate_n16_omega,Quot.sound propext,candidate_n16_build,copy,196,2,Quot.sound propext
+n16,candidate_n16_subst,-,candidate_n16_build,copy,0,0,-
+n17,candidate_n17_grind,Classical.choice Quot.sound propext,candidate_n17_split,copy,265,3,Classical.choice Quot.sound propext
+n17,candidate_n17_omega,Quot.sound propext,candidate_n17_split,copy,197,2,Quot.sound propext
+n17,candidate_n17_split,propext,candidate_n17_split,copy,61,1,propext
+n18,candidate_n18_grind,Classical.choice Quot.sound propext,candidate_n18_simp,copy,25,3,Classical.choice Quot.sound propext
+n18,candidate_n18_simp,propext,candidate_n18_simp,copy,16,1,propext
+n19,candidate_n19_simp,propext,candidate_n19_simp,copy,6,1,propext
+n19,candidate_n19_split,propext,candidate_n19_simp,copy,8,1,propext
+n20,candidate_n20_grind,Classical.choice Quot.sound propext,candidate_n20_simp,copy,17,3,Classical.choice Quot.sound propext
+n20,candidate_n20_simp,propext,candidate_n20_simp,copy,5,1,propext
+n20,candidate_n20_split,Classical.choice Quot.sound propext,candidate_n20_simp,copy,15,3,Classical.choice Quot.sound propext
+n21,candidate_n21_grind,Classical.choice Quot.sound propext,candidate_n21_grind,copy,14,3,Classical.choice Quot.sound propext
+n22,candidate_n22_simp,propext,candidate_n22_simp,copy,7,1,propext
+n22,candidate_n22_split,propext,candidate_n22_simp,copy,7,1,propext
+n23,candidate_n23_grind,Classical.choice Quot.sound propext,candidate_n23_omega,copy,130,3,Classical.choice Quot.sound propext
+n23,candidate_n23_omega,Quot.sound propext,candidate_n23_omega,copy,194,2,Quot.sound propext
+n25,candidate_n25_grind,Classical.choice Quot.sound propext,candidate_n25_simp,copy,16,3,Classical.choice Quot.sound propext
+n25,candidate_n25_simp,propext,candidate_n25_simp,copy,4,1,propext
+n25,candidate_n25_split,Classical.choice Quot.sound propext,candidate_n25_simp,copy,14,3,Classical.choice Quot.sound propext
+n26,candidate_n26_grind,Classical.choice Quot.sound propext,candidate_n26_omega,copy,192,3,Classical.choice Quot.sound propext
+n26,candidate_n26_omega,Quot.sound propext,candidate_n26_omega,copy,172,2,Quot.sound propext
+n27,candidate_n27_grind,Classical.choice Quot.sound propext,candidate_n27_split,copy,119,3,Classical.choice Quot.sound propext
+n27,candidate_n27_split,propext,candidate_n27_split,copy,11,1,propext
+n28,candidate_n28_grind,Classical.choice Quot.sound propext,candidate_n28_simp,copy,23,3,Classical.choice Quot.sound propext
+n28,candidate_n28_simp,propext,candidate_n28_simp,copy,16,1,propext
+n28,candidate_n28_split,propext,candidate_n28_simp,copy,18,1,propext
+n29,candidate_n29_grind,Classical.choice Quot.sound propext,candidate_n29_grind,copy,16,3,Classical.choice Quot.sound propext
+n29,candidate_n29_split,Classical.choice Quot.sound propext,candidate_n29_grind,copy,16,3,Classical.choice Quot.sound propext
+n30,candidate_n30_grind,Classical.choice Quot.sound propext,candidate_n30_simp,copy,14,3,Classical.choice Quot.sound propext
+n30,candidate_n30_simp,propext,candidate_n30_simp,copy,3,1,propext
+n30,candidate_n30_split,propext,candidate_n30_simp,copy,3,1,propext
+n31,candidate_n31_grind,Classical.choice Quot.sound propext,candidate_n31_simp,copy,14,3,Classical.choice Quot.sound propext
+n31,candidate_n31_simp,propext,candidate_n31_simp,copy,5,1,propext
+n32,candidate_n32_grind,Classical.choice Quot.sound propext,candidate_n32_grind,copy,16,3,Classical.choice Quot.sound propext
+n33,candidate_n33_grind,Classical.choice Quot.sound propext,candidate_n33_simp,copy,16,3,Classical.choice Quot.sound propext
+n33,candidate_n33_simp,propext,candidate_n33_simp,copy,4,1,propext
+n34,candidate_n34_grind,Classical.choice Quot.sound propext,candidate_n34_simp,copy,118,3,Classical.choice Quot.sound propext
+n34,candidate_n34_omega,Quot.sound propext,candidate_n34_simp,copy,197,2,Quot.sound propext
+n34,candidate_n34_simp,propext,candidate_n34_simp,copy,10,1,propext
+n35,candidate_n35_grind,Classical.choice Quot.sound propext,candidate_n35_split,copy,210,3,Classical.choice Quot.sound propext
+n35,candidate_n35_omega,Quot.sound propext,candidate_n35_split,copy,172,2,Quot.sound propext
+n35,candidate_n35_split,propext,candidate_n35_split,copy,30,1,propext
+n36,candidate_n36_grind,Classical.choice Quot.sound propext,candidate_n36_grind,copy,15,3,Classical.choice Quot.sound propext
+n37,candidate_n37_grind,Classical.choice Quot.sound propext,candidate_n37_simp,copy,30,3,Classical.choice Quot.sound propext
+n37,candidate_n37_simp,propext,candidate_n37_simp,copy,19,1,propext
+n37,candidate_n37_split,propext,candidate_n37_simp,copy,22,1,propext
+n38,candidate_n38_grind,Classical.choice Quot.sound propext,candidate_n38_simp,copy,14,3,Classical.choice Quot.sound propext
+n38,candidate_n38_simp,propext,candidate_n38_simp,copy,5,1,propext
+n38,candidate_n38_split,Classical.choice Quot.sound propext,candidate_n38_simp,copy,14,3,Classical.choice Quot.sound propext
+n39,candidate_n39_grind,Classical.choice Quot.sound propext,candidate_n39_omega,copy,220,3,Classical.choice Quot.sound propext
+n39,candidate_n39_omega,Quot.sound propext,candidate_n39_omega,copy,198,2,Quot.sound propext
+n40,candidate_n40_grind,Classical.choice Quot.sound propext,candidate_n40_grind,copy,16,3,Classical.choice Quot.sound propext

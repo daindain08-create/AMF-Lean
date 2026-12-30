@@ -1,0 +1,6 @@
+condition,getElem_bang_annotation,getElem_question_annotation,copies,new_names,reachable_new_names,tracked_count,Nat.add_pos_right_tracked
+v1,1,1,596,596,596,44,1
+v2,0,0,598,600,599,3,0
+preserve_annotation,1,1,598,600,599,44,1
+onlybang,1,0,598,600,599,44,1
+onlyquestion,0,1,598,600,599,44,1
