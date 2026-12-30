@@ -1,0 +1,19 @@
+#nav{display:flex;gap:7px;margin:20px auto 4px;flex-wrap:wrap}#scope{font-size:.83rem;color:var(--mut);margin-top:9px}
+#nav button{font-size:1rem}#nav button:not([aria-pressed=true]){color:#24466b;background:transparent;border-color:transparent}
+.pad,.candidate{padding:22px 24px}.candidate{border-top:1px solid var(--edge)}.candidate details{margin:10px 0 0;background:#f8fbff;box-shadow:none}
+.candidate summary{font-size:.9rem;padding:10px 14px;color:var(--blue)}.candidate pre{background:#142e4e;color:white;padding:14px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.muted{color:var(--mut)}.neutral{background:#f2f5fb;color:#415673;border-color:#a9b8cf}
+.line,.banrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;overflow-wrap:anywhere}.line button{margin-left:auto}
+.line span{font-size:.93rem;flex:1;min-width:100px}.line strong{font-size:1.2rem}
+.grid{display:grid;grid-template-columns:1fr 1.8fr 2.4fr;gap:15px;margin:20px 0}.grid label,.banrow label{font-size:.91rem;color:#364c6b;font-weight:600;min-width:0}
+select{display:block;width:100%;margin-top:7px;min-height:43px;color:var(--ink);border:1px solid #b6c7e1;padding:8px;border-radius:8px;font:500 .94rem system-ui;background:white}
+.banrow{align-items:end;margin:15px 0 10px}.banrow label{flex:1}.banrow button{min-height:43px}
+.chips button,.presets button{font-size:.86rem;min-height:35px;padding:7px 12px}.chips button[data-remove]{color:#903912;background:#fff3ed;border-color:#f5be9e}
+.chips button[data-watch]{font-family:monospace}.chips button{max-width:100%;overflow-wrap:anywhere}
+.chips{margin-top:15px}.presets{border-bottom:1px solid var(--edge);padding-bottom:16px}
+@media(max-width:760px){#nav{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:14px}#nav button{font-size:.86rem;padding:7px 4px}
+.grid{grid-template-columns:1fr 1.7fr;gap:10px}.grid label:last-child{grid-column:1/-1}.pad,.candidate{padding:16px}.line{gap:9px}.line button{font-size:.84rem;padding:6px 8px}
+.math{overflow-wrap:anywhere}.candidate summary{padding:12px}.chips button,.presets button{font-size:.82rem;padding:7px 8px}
+}
+@media(max-width:375px){.grid{grid-template-columns:1fr}.banrow label{flex:100%}.line span{min-width:60px}.list td,.list th{font-size:.74rem;padding:6px 3px}.top,.right{padding-inline:10px}td,th{padding:7px 3px}table{overflow-wrap:anywhere}td button{padding:5px 3px}}
+@media print{#nav{display:none}.candidate{break-inside:avoid}.box:has(.pad){break-inside:auto}}
