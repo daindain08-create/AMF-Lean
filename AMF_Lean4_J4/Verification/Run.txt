@@ -1,0 +1,318 @@
+Checking S1 design/build.py
+HTML 127695
+Checking S1 crosscheck.py
+PASS: sorted per-goal labels recover 85 dependency rows, tags and 70 guard results exactly.
+PASS: all ban-induced candidate masks and all retained subpools enumerated independently.
+Checking S1 verify.py
+n25 three axioms, bans none / left / right / both: [['grind', 'split'], ['split'], ['split'], ['split']]
+PASS. Checks concern the supplied CSV data only.
+Checking S1 sensitivity.py .
+n34 retains [simp omega] for single bans. Banning [And.comm, Nat.add_right_cancel_iff] leaves only [grind].
+n34 optimum with arbitrary bans: simp omega grind
+Checking S1 optional.py
+Profile composition {'single': 55, 'proper': 6, 'equal': 8, 'incomparable': 1} incomparable ['n20']
+Bans with one extra profile ['n07', 'n08', 'n10', 'n13'] relative to single bans ['n34', 'n35']
+PASS. Minima and optimal choices {'bans': (51, 32), 'extra': (55, 128), 'exact+bans': (71, 256), 'singleton': (49, 128)}
+Checking S2 recount.py
+Strict ID choices when both available L=25 R=1
+Invalid forms id_dep=5 id_dep_status=7 status=4
+Checking S3 check.py
+PASS. S3 matches 10 revised Japanese titles, 70 S4 classes and all 50 extensions including Lean source snippets.
+PASS. S3 matches S5 and S6 on 200 goal/policy rows, three sets of 135 copy records and 135 v2 count rows.
+Checking S4 recheck.py
+n20 one-name bans ['Classical.byContradiction', 'Classical.choose_spec', 'Classical.em', 'Iff.mp', 'Iff.mpr', 'Iff.of_eq', 'Iff.symm']
+['And.left'] registered ['split'] seeds for augmentation ['simp']
+['And.right'] registered ['grind'] seeds for augmentation ['simp']
+['And.left', 'And.right'] registered [] seeds for augmentation ['simp']
+40 goals, 85 IDs, 70 classes, Counter({'only': 55, 'equal': 8, 'strict': 6, 'incomparable': 1})
+bans 51 32
+exact 70 32768
+both 71 256
+Gen vs Gen 51 32
+positive coverage 51 32
+lost 19 in 14 goals
+gained 19 + 13 = 32 in 24 goals
+strict extensions 50 no replay 24
+PASS against S4 (subpools, classes including singleton sets, extension supports)
+Checking S4 kcheck.py
+PASS 1024 pool/bound combinations over 3 names. Example K fails only for {b,c}.
+48 language-state combinations, aggregate and differences passed.
+PASS 3400 query and policy combinations, 400 bilingual explorer views, 16 monitor sets and 6 presets.
+PASS. S3 decisions 1668 proposal results 7812 retained 85/51/70/71 four bridge cases and nine rejected inputs.
+PASS. S3 comparisons 428 across 70 classes and two seed pools. Extensions 35/50, new YES 19+13 on 24 goals. n20 and imported-data isolation verified.
+PASS. Additional v1/v2 optimum pairs and ban effects 487 with 8 distinct changes in 5 goals and the same 67 changed classes.
+PASS. S3 copy comparisons 9118 over all seed subsets and joint ban effects. Minimum seed counts 71/51/42/39/38, both n23 witnesses and import isolation verified.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Checking S1 theory.py
+Selection OK
+Single OK
+'PairRetention.keeps_iff_subset' does not depend on any axioms
+'PairRetention.fails_iff_difference' does not depend on any axioms
+'PairRetention.neither_iff' does not depend on any axioms
+'PairRetention.restrict_subset' does not depend on any axioms
+'PairRetention.keeps_after_restriction' does not depend on any axioms
+Pair OK
+'Profile.preserves_profiles_iff' does not depend on any axioms
+'Profile.filter_first' does not depend on any axioms
+'Profile.dropped_profile' does not depend on any axioms
+Profile OK
+CheckRows OK
+Basic OK
+'Witness.S' depends on axioms: [propext]
+'Witness.G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Witness.T' depends on axioms: [propext, Classical.choice, Quot.sound]
+L=Witness.G blocked[And.left] | R=Witness.T allowed
+L=Witness.G allowed | R=Witness.T blocked[And.right]
+hit | L=Witness.G blocked[And.left] | R=Witness.T blocked[And.right] | consistent
+Witness OK
+Witness.S ban-only [true, true, true, true] exact-three [false, false, false, false]
+Witness.G ban-only [true, false, true, false] exact-three [true, false, true, false]
+Witness.T ban-only [true, true, false, false] exact-three [true, true, false, false]
+ExactTest.augmented ban-only [true, true, true, true] exact-three [true, true, true, true]
+Exact OK
+Passed the abstract results and 70 encoded class comparisons. Counts are tested by verify.py.
+Checking S1 attempts.py
+Lean 4.33.1, six diagnostic batches of 40 declarations
+Rule   All Passed Failed
+simp    40     18     22
+omega   40      8     32
+grind   40     36      4
+build   40      3     37
+subst   40      4     36
+split   40     16     24
+Total  240     85    155
+No passing declaration for n05 and n24.
+PASS. All decisions match the successful pool. Registration order and scripts match.
+Run python3 replay.py --jobs 1 to check successful proofs and monitored sets separately.
+Checking S1 replay.py --jobs 4
+candidate_n40_grind OK, axioms=3, monitored names=16
+PASS 85 scripts. Target, axiom set and monitored names match.
+Checking S4 check.py --lean --jobs 4
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'Coverage.cover_iff' does not depend on any axioms
+'Coverage.gen_iff' does not depend on any axioms
+'Coverage.no_extra_iff' does not depend on any axioms
+'Coverage.replay_iff' does not depend on any axioms
+'Coverage.cannot_replay' does not depend on any axioms
+PASS 50/50 fresh terms. Type, axioms and monitored names match the archive.
+bans: 51 IDs, 32 optima
+exact only: 70 IDs, 32768 optima
+fixed both: 71 IDs, 256 optima
+generated both: 51 IDs, 32 optima
+old YES covered: 51 IDs, 32 optima
+50 extensions. 19/19 missing classes covered. New YES in 19 + 13 = 32/70 classes.
+24 goals have no seed subpool that reproduces the fixed answers.
+PASS S4 tables and Lean replay.
+Checking S5 check.py --lean --jobs 4
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+crea 45 of 135 {'only_axioms': 44, 'residual': 1}
+crea 90 of 135 {'only_axioms': 75, 'residual': 13, 'unsupported': 2}
+crea 135 of 135 {'only_axioms': 112, 'residual': 21, 'unsupported': 2}
+PASS runs_crea.csv matches byte for byte, including unsupported rows.
+plain 45 of 135 {'only_axioms': 43, 'unsupported': 2}
+plain 90 of 135 {'only_axioms': 74, 'unsupported': 16}
+plain 135 of 135 {'only_axioms': 111, 'unsupported': 24}
+PASS runs_plain.csv matches byte for byte, including unsupported rows.
+crea {'only_axioms': 112, 'residual': 21, 'unsupported': 2} n20 S/G/T/S+ 5->1 17->3 15->3 7->3
+plain {'only_axioms': 111, 'unsupported': 24} n20 S/G/T/S+ 5->1 17->3 15->3 7->3
+registered seeds 71 optima 256 new YES classes 0 in 0 goals (first optimum). Goals with no replay: 0
+extend seeds 51 optima 32 new YES classes 32 in 24 goals (first optimum). Goals with no replay: 24
+plain seeds 42 optima 512 new YES classes 62 in 37 goals (first optimum). Goals with no replay: 37
+crea seeds 39 optima 512 new YES classes 67 in 38 goals (first optimum). Goals with no replay: 38
+ideal seeds 38 optima 512 new YES classes 67 in 38 goals (first optimum). Goals with no replay: 38
+Ban masks registered seeds 71 optima 256 gains 0 classes in 0 goals. Goals with no replay: 0
+Ban masks extend seeds 51 optima 32 gains 32 classes in 24 goals. Goals with no replay: 24
+Ban masks plain seeds 42 optima 512 gains 62 classes in 37 goals. Goals with no replay: 37
+n23 single-name obstructions: Nat.add_pos_right Nat.lt_of_not_le Nat.modCoreGo_lt Nat.modCore_lt Nat.mod_lt Nat.mul_pos Nat.pow_pos Or.resolve_right
+Ban masks crea seeds 39 optima 512 gains 67 classes in 38 goals. Goals with no replay: 38
+Ban masks ideal seeds 38 optima 512 gains 67 classes in 38 goals. Goals with no replay: 38
+PASS 200 goal-policy checks. 39 seeds cover 85 roots. Both n23 seeds are necessary.
+PASS S5 support and ban-mask checks. Lean replayed 270 copy attempts.
+Checking S5/Certificate encode.py --lean
+PASS fixed encoding. 85 seed menus, 268 entries, 70 classes, 39 obligations.
+
+'Menu.cover_iff' depends on axioms: [propext, Quot.sound]
+'FixedCopy.minimum39' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS FixedCopy.minimum39: lower and upper bounds checked in Lean.
+Checking S6 check.py --lean --jobs 4
+registered outputs, minimum, optima, gain classes, goals without full replay (85, 71, 256, 0, 0)
+extend outputs, minimum, optima, gain classes, goals without full replay (135, 51, 32, 32, 24)
+plain outputs, minimum, optima, gain classes, goals without full replay (246, 42, 512, 62, 37)
+crea outputs, minimum, optima, gain classes, goals without full replay (268, 39, 512, 67, 38)
+v2 outputs, minimum, optima, gain classes, goals without full replay (270, 38, 512, 67, 38)
+PASS five policy summaries and v2 coverage.
+old IDs 85 routes 135
+least profiles 38 optimal selections 512
+changed classes for every covering selection 67
+unchanged classes [('n07', []), ('n10', []), ('n16', [])]
+runs_crea.csv {'only_axioms': 112, 'residual': 21, 'unsupported': 2}
+runs_v2.csv {'only_axioms': 135}
+Local subsets per policy: 230 (including empty pools); differing optimal selections: ['n23']
+v1 minimum 39 optima 512 same gained classes in every optimum 67 goals 38
+n23 [('candidate_n23_grind', 'candidate_n23_omega')]
+v2 minimum 38 optima 512 same gained classes in every optimum 67 goals 38
+n23 [('candidate_n23_omega',)]
+No v1 optimum allows a request lost under any v2 optimum.
+Newly feasible in v2 vs v1 across all optimum pairs: 8 [('n12', 'Classical.choice Quot.sound propext'), ('n14', 'Classical.choice Quot.sound propext'), ('n14', 'Quot.sound propext'), ('n23', 'Quot.sound propext'), ('n26', 'Classical.choice Quot.sound propext'), ('n26', 'Quot.sound propext'), ('n39', 'Classical.choice Quot.sound propext'), ('n39', 'Quot.sound propext')]
+No gains vs original in v2: [('n07', []), ('n10', []), ('n16', [])]
+n23, exact Quot.sound propext, ban Nat.add_pos_right
+v1 admitted by []
+v2 admitted by ['candidate_n23_omega']
+Lean input matches S1/S5 and v2 CSV. 85 old rows, 270 outputs, 70 classes, 316 bits, 38 optimal seeds, 38 obligations; obligation cap histogram {1: 78, 0: 7}
+PASS. This audit checks records and encoding only. No Lean replay here.
+n12 Classical.choice Quot.sound propext 41 single bans; Nat.add_pos_right alone: v1 NO, v2 YES
+n14 Classical.choice Quot.sound propext 33 single bans; Nat.add_pos_right alone: v1 NO, v2 YES
+n14 Quot.sound propext 33 single bans; Nat.add_pos_right alone: v1 NO, v2 YES
+n23 Quot.sound propext 41 single bans; Nat.add_pos_right alone: v1 NO, v2 YES
+n26 Classical.choice Quot.sound propext 14 single bans; Nat.add_pos_right alone: v1 NO, v2 YES
+n26 Quot.sound propext 14 single bans; Nat.add_pos_right alone: v1 NO, v2 YES
+n39 Classical.choice Quot.sound propext 41 single bans; Nat.add_pos_right alone: v1 NO, v2 YES
+n39 Quot.sound propext 41 single bans; Nat.add_pos_right alone: v1 NO, v2 YES
+Single bans distinguishing all eight goal-profile classes: ['Nat.add_pos_right', 'Nat.eq_or_lt_of_le', 'Nat.le_succ_of_le', 'Nat.lt_of_not_le', 'Nat.lt_or_ge', 'Nat.modCoreGo_lt', 'Nat.modCore_lt', 'Nat.mod_lt', 'Nat.mul_pos', 'Nat.not_lt_zero', 'Nat.pow_pos', 'Nat.zero_lt_succ', 'Or.elim', 'Or.resolve_right']
+PASS FixedCopyV2.lean matches the regenerated certificate byte for byte.
+PASS recorded counts for 135 routes and the five n23 controls.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'AxiomSupport.change_iff' does not depend on any axioms
+'AxiomSupport.cover_iff_axiom_bans' does not depend on any axioms
+'AxiomSupport.cover_iff_represents' does not depend on any axioms
+'AxiomSupport.answer_iff' does not depend on any axioms
+'Menu.cover_iff' depends on axioms: [propext, Quot.sound]
+'FixedCopyV2.minimum38' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+v1 n23 New constants 596 (LawfulGetElem: [])
+S5Copies=596
+score 44 dst True
+source copyWitness. V = body, T = type, S = structural, !auto = removed after stripping autoParam.
+start Fresh.copyWitness.seedWitness._proof_1_1 [thm]
+V Fresh.copyWitness.Lean.Omega.LinearCombo.coordinate_eval_1 [thm]
+V Fresh.copyWitness.Lean.Omega.IntList.get_cons_zero [thm]
+V Fresh.copyWitness.List.instLawfulGetElemNatLtLength [thm]
+V LawfulGetElem.mk [ctor]
+T!auto LawfulGetElem.getElem!_def._autoParam [def]
+V String.toRawSubstring [def]
+T String [induct]
+S String.ofByteArray [ctor]
+T ByteArray.IsValidUTF8 [induct]
+S ByteArray.IsValidUTF8.intro [ctor]
+T List.utf8Encode [def]
+V String.utf8EncodeChar [def]
+V UInt8.ofNat [def]
+V BitVec.ofNat [def]
+V BitVec.ofNat._proof_1 [thm]
+V Nat.pow_pos [thm]
+V Nat.pow_pos._f [def]
+V Nat.mul_pos [thm]
+V Nat.add_pos_right [thm]
+Constructor annotations ['LawfulGetElem.getElem!_def._autoParam', 'LawfulGetElem.getElem?_def._autoParam']
+Reachable fresh names incl root 596 {'thm': 483, 'def': 113}
+Strip autoParam edges of LawfulGetElem.mk in graph only 3
+v2 n23 New constants 600 (LawfulGetElem: [Fresh.copyWitness.LawfulGetElem.rec,
+ Fresh.copyWitness.LawfulGetElem,
+ Fresh.copyWitness.LawfulGetElem.mk,
+ Fresh.copyWitness.LawfulGetElem.getElem?_def])
+S5Copies=598
+score 3 dst False
+source copyWitness. V = body, T = type, S = structural, !auto = removed after stripping autoParam.
+Constructor annotations []
+Reachable fresh names incl root 599 {'thm': 484, 'def': 113, 'induct': 1, 'ctor': 1}
+Additional reachable names ['Fresh.copyWitness.LawfulGetElem', 'Fresh.copyWitness.LawfulGetElem.getElem?_def', 'Fresh.copyWitness.LawfulGetElem.mk']
+preserve_annotation n23 New constants 600 (LawfulGetElem: [Fresh.copyWitness.LawfulGetElem.rec,
+ Fresh.copyWitness.LawfulGetElem,
+ Fresh.copyWitness.LawfulGetElem.mk,
+ Fresh.copyWitness.LawfulGetElem.getElem?_def])
+S5Copies=598
+score 44 dst True
+source copyWitness. V = body, T = type, S = structural, !auto = removed after stripping autoParam.
+start Fresh.copyWitness.seedWitness._proof_1_1 [thm]
+V Fresh.copyWitness.Lean.Omega.LinearCombo.coordinate_eval_1 [thm]
+V Fresh.copyWitness.Lean.Omega.IntList.get_cons_zero [thm]
+V Fresh.copyWitness.List.instLawfulGetElemNatLtLength [thm]
+V Fresh.copyWitness.LawfulGetElem.mk [ctor]
+T!auto LawfulGetElem.getElem!_def._autoParam [def]
+V String.toRawSubstring [def]
+T String [induct]
+S String.ofByteArray [ctor]
+T ByteArray.IsValidUTF8 [induct]
+S ByteArray.IsValidUTF8.intro [ctor]
+T List.utf8Encode [def]
+V String.utf8EncodeChar [def]
+V UInt8.ofNat [def]
+V BitVec.ofNat [def]
+V BitVec.ofNat._proof_1 [thm]
+V Nat.pow_pos [thm]
+V Nat.pow_pos._f [def]
+V Nat.mul_pos [thm]
+V Nat.add_pos_right [thm]
+Constructor annotations ['LawfulGetElem.getElem!_def._autoParam', 'LawfulGetElem.getElem?_def._autoParam']
+Reachable fresh names incl root 599 {'thm': 484, 'def': 113, 'induct': 1, 'ctor': 1}
+onlybang n23 New constants 600 (LawfulGetElem: [Fresh.copyWitness.LawfulGetElem.rec,
+ Fresh.copyWitness.LawfulGetElem,
+ Fresh.copyWitness.LawfulGetElem.mk,
+ Fresh.copyWitness.LawfulGetElem.getElem?_def])
+S5Copies=598
+score 44 dst True
+source copyWitness. V = body, T = type, S = structural, !auto = removed after stripping autoParam.
+start Fresh.copyWitness.seedWitness._proof_1_1 [thm]
+V Fresh.copyWitness.Lean.Omega.LinearCombo.coordinate_eval_1 [thm]
+V Fresh.copyWitness.Lean.Omega.IntList.get_cons_zero [thm]
+V Fresh.copyWitness.List.instLawfulGetElemNatLtLength [thm]
+V Fresh.copyWitness.LawfulGetElem.mk [ctor]
+T!auto LawfulGetElem.getElem!_def._autoParam [def]
+V String.toRawSubstring [def]
+T String [induct]
+S String.ofByteArray [ctor]
+T ByteArray.IsValidUTF8 [induct]
+S ByteArray.IsValidUTF8.intro [ctor]
+T List.utf8Encode [def]
+V String.utf8EncodeChar [def]
+V UInt8.ofNat [def]
+V BitVec.ofNat [def]
+V BitVec.ofNat._proof_1 [thm]
+V Nat.pow_pos [thm]
+V Nat.pow_pos._f [def]
+V Nat.mul_pos [thm]
+V Nat.add_pos_right [thm]
+Constructor annotations ['LawfulGetElem.getElem!_def._autoParam']
+Reachable fresh names incl root 599 {'thm': 484, 'def': 113, 'induct': 1, 'ctor': 1}
+onlyquestion n23 New constants 600 (LawfulGetElem: [Fresh.copyWitness.LawfulGetElem.rec,
+ Fresh.copyWitness.LawfulGetElem,
+ Fresh.copyWitness.LawfulGetElem.mk,
+ Fresh.copyWitness.LawfulGetElem.getElem?_def])
+S5Copies=598
+score 44 dst True
+source copyWitness. V = body, T = type, S = structural, !auto = removed after stripping autoParam.
+start Fresh.copyWitness.seedWitness._proof_1_1 [thm]
+V Fresh.copyWitness.Lean.Omega.LinearCombo.coordinate_eval_1 [thm]
+V Fresh.copyWitness.Lean.Omega.IntList.get_cons_zero [thm]
+V Fresh.copyWitness.List.instLawfulGetElemNatLtLength [thm]
+V Fresh.copyWitness.LawfulGetElem.mk [ctor]
+T!auto LawfulGetElem.getElem?_def._autoParam [def]
+V String.toRawSubstring [def]
+T String [induct]
+S String.ofByteArray [ctor]
+T ByteArray.IsValidUTF8 [induct]
+S ByteArray.IsValidUTF8.intro [ctor]
+T List.utf8Encode [def]
+V String.utf8EncodeChar [def]
+V UInt8.ofNat [def]
+V BitVec.ofNat [def]
+V BitVec.ofNat._proof_1 [thm]
+V Nat.pow_pos [thm]
+V Nat.pow_pos._f [def]
+V Nat.mul_pos [thm]
+V Nat.add_pos_right [thm]
+Constructor annotations ['LawfulGetElem.getElem?_def._autoParam']
+Reachable fresh names incl root 599 {'thm': 484, 'def': 113, 'induct': 1, 'ctor': 1}
+PASS. Each annotation suffices for the 44-name set in the n23 extension. Removing both gives 3.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+27 {'goal': 'n10', 'seed': 'candidate_n10_build', 't': '-', 'before': 0, 'after': 0, 'copies': 1, 'new_names': 1, 'inductives': 0, 'constructors': 0, 'recursors': 0, 'theorems': 1, 'definitions': 0}
+54 {'goal': 'n16', 'seed': 'candidate_n16_grind', 't': 'Classical.choice Quot.sound propext', 'before': 264, 'after': 3, 'copies': 1186, 'new_names': 1198, 'inductives': 6, 'constructors': 6, 'recursors': 6, 'theorems': 955, 'definitions': 225}
+78 {'goal': 'n23', 'seed': 'candidate_n23_grind', 't': 'Classical.choice Quot.sound propext', 'before': 130, 'after': 3, 'copies': 255, 'new_names': 255, 'inductives': 0, 'constructors': 0, 'recursors': 0, 'theorems': 194, 'definitions': 61}
+79 {'goal': 'n23', 'seed': 'candidate_n23_omega', 't': 'Classical.choice Quot.sound propext', 'before': 195, 'after': 3, 'copies': 598, 'new_names': 600, 'inductives': 1, 'constructors': 1, 'recursors': 1, 'theorems': 484, 'definitions': 113}
+80 {'goal': 'n23', 'seed': 'candidate_n23_omega', 't': 'Quot.sound propext', 'before': 194, 'after': 2, 'copies': 598, 'new_names': 600, 'inductives': 1, 'constructors': 1, 'recursors': 1, 'theorems': 484, 'definitions': 113}
+81 {'goal': 'n25', 'seed': 'candidate_n25_grind', 't': 'Classical.choice Quot.sound propext', 'before': 16, 'after': 3, 'copies': 37, 'new_names': 37, 'inductives': 0, 'constructors': 0, 'recursors': 0, 'theorems': 33, 'definitions': 4}
+108 {'goal': 'n33', 'seed': 'candidate_n33_simp', 't': 'Classical.choice Quot.sound propext', 'before': 6, 'after': 3, 'copies': 6, 'new_names': 6, 'inductives': 0, 'constructors': 0, 'recursors': 0, 'theorems': 6, 'definitions': 0}
+135 {'goal': 'n40', 'seed': 'candidate_n40_grind', 't': 'Classical.choice Quot.sound propext', 'before': 16, 'after': 3, 'copies': 39, 'new_names': 39, 'inductives': 0, 'constructors': 0, 'recursors': 0, 'theorems': 35, 'definitions': 4}
+PASS 135 routes. New name count differs from copies in 23 routes.
+PASS S6. Lean proofs, five n23 controls and 135 v2 copies.
+PASS. Python records + JS checks + Lean S1, S4, S5 and S6 including minimum39, minimum38 and Proposition 3. No model calls or upstream builds.

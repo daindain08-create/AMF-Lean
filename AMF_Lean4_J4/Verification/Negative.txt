@@ -1,0 +1,6 @@
+PASS OmitGrind rejected as expected at old.all (serves chosen)
+PASS StrongerOmega rejected as expected at List.countP (supplies s) obligations
+PASS FixedCopyV2.lean matches the regenerated certificate byte for byte.
+PASS original 38-seed certificate
+PASS GrindOnly rejected at the intended calculation old.all (serves chosen)
+PASS AcrossGoals rejected at the intended calculation List.countP (supplies s) obligations
