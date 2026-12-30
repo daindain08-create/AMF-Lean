@@ -1,0 +1,9 @@
+L6 original research inputs (J0 archived study). SHA-256
+724536f2afc2713e5e75ba57c083259b1ccb651748c152894599035c8ad7b9ec  inputs/new.json
+5298cada4ef198b4070a435e363f5c02fc4b4186b819d4ff0cd7c545943b8e00  evidence/matrix.json
+90bdd8cb65d44123253c842a0c2662e52fd69e0b7b774199ff99de1dc44de544  isolated.json
+Inherited J0 data. SHA-256
+9e941f13d1d1b59c86baf1017aa4370ba7da0a0cdf8271190249e00def521e19  goals.csv
+905fb3ea0478107605221de679460b36f949b7d8bb05f593d0ed1b7e777aa2c7  proofs.csv
+f136e59e93923b188b9e5ff0c8f86a307dbf3d034e11ceda6e3356e0696b7089  scripts.json
+ac68ffb8e5e1c941e93f053dab65740df7c2c75a3dcc33c4e8cba8db93f0e1fd  types.json
