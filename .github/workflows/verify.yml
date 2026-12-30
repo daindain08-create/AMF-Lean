@@ -1,26 +1,43 @@
-name: Unpack J4 once
+name: J4 checks
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/verify.yml']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      lean:
+        description: Replay all Lean 4.33.1 checks as well
+        type: boolean
+        default: false
 permissions:
-  contents: write
+  contents: read
 jobs:
-  unpack:
-    runs-on: ubuntu-24.04-arm
-    timeout-minutes: 5
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Import only the verified Zenodo snapshot
+        with:
+          persist-credentials: false
+      - name: Compare every file with the Zenodo J4 archive
         run: |
-          test ! -e AMF_Lean4_J4
           echo 'd38a79dcd560429e0be2ca1100084396f78a8042ad80ab190d1ab805cee9032c  AMF_Lean4_J4_Supplement.zip' | sha256sum -c -
-          python3 -m zipfile -e AMF_Lean4_J4_Supplement.zip .
-          (cd AMF_Lean4_J4 && sha256sum -c CHECKSUMS.sha256)
-          echo 'AMF_Lean4_J4/** -text' > .gitattributes
-          git add -f AMF_Lean4_J4 .gitattributes
-          test "$(git ls-files AMF_Lean4_J4 | wc -l)" -eq 120
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Expose all 120 original J4 files with byte-preserving checkout'
-          git push origin HEAD:main
+          python3 -m zipfile -e AMF_Lean4_J4_Supplement.zip "$RUNNER_TEMP/reference"
+          diff --no-dereference -qr "$RUNNER_TEMP/reference/AMF_Lean4_J4" AMF_Lean4_J4
+          cd AMF_Lean4_J4
+          sha256sum -c CHECKSUMS.sha256
+      - name: Replay Python records and JavaScript tests
+        working-directory: AMF_Lean4_J4
+        run: |
+          python3 --version
+          node --version
+          python3 -IB review.py --js
+      - name: Replay Lean proofs and certificates
+        if: github.event_name == 'workflow_dispatch' && inputs.lean
+        working-directory: AMF_Lean4_J4
+        shell: bash
+        run: |
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst | tar --zstd -xf - -C "$RUNNER_TEMP"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          lean --version
+          python3 -IB review.py --lean --js --jobs 3
