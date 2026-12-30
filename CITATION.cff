@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the J4 preprint when using these research materials."
+title: "AMF Lean: electronic supplements for Which Lean proofs should a maintainer keep?"
+authors:
+  - name: "dinastand research team"
+version: "J4"
+doi: "10.5281/zenodo.25729883"
+repository-code: "https://github.com/daindain08-create/AMF-Lean"
+date-released: 2026-12-29
+url: "https://ihatov-research-lab.skillfulpecan32.chatgpt.site/publications/amf-lean4/"
+preferred-citation:
+  type: report
+  title: "Which Lean proofs should a maintainer keep?"
+  authors:
+    - name: "dinastand research team"
+  institution:
+    name: "IHATOV RESEARCH LAB"
+  publisher:
+    name: "Zenodo"
+  year: 2026
+  version: "J4"
+  doi: "10.5281/zenodo.25729883"
+  url: "https://zenodo.org/records/25729883"
+  notes: "Preprint"
