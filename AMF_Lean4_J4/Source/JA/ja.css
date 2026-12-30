@@ -1,0 +1,89 @@
+*{box-sizing:border-box}
+:root{--ink:#133449;--teal:#00635b;--wash:#eaf5f2;--line:#c2d4d5;--gray:#475f70;--gold:#98521c}
+body{margin:0;background:#e8efef;color:var(--ink);font:16px/1.78 "Noto Sans CJK JP","Yu Gothic",sans-serif;overflow-wrap:anywhere}
+main{margin:auto;max-width:860px}section{background:white;margin:22px 0;padding:clamp(18px,5vw,64px);scroll-margin-top:68px}
+nav{position:sticky;top:0;z-index:2;display:flex;max-width:860px;margin:auto;background:var(--ink);padding:4px 6px;justify-content:space-around}
+nav a{font-size:clamp(13px,3vw,16px);text-decoration:none;display:block;color:white;padding:9px 2px}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.8em;letter-spacing:.03em;border-top:1px solid var(--line);padding-top:15px}header{color:var(--teal);border-top:0;border-bottom:1.3px solid var(--teal);padding:0 0 12px}footer{margin-top:22px;color:var(--gray)}
+.kicker{margin:1.2em 0 .6em;color:var(--teal);font-weight:700;font-size:.94em;letter-spacing:.08em}h1,h2{line-height:1.42;text-wrap:balance}h1{font:700 clamp(25px,5.6vw,38px)/1.36 "Noto Serif CJK JP","Yu Mincho",serif;margin:0 0 .6em}
+h2{font-size:1.15em;margin:1.1em 0 .5em;border-left:4px solid var(--teal);padding-left:.66em}
+p{margin:.8em 0}.lead{font-weight:600;font-size:1.12em;color:var(--teal)}.caption,.authors{font-size:.84em;color:var(--gray)}a{color:var(--teal);text-underline-offset:3px}
+aside,.math{border-left:4px solid var(--teal);background:var(--wash);padding:1em 1.15em;margin:1em 0;font-size:.97em}aside b{display:block;color:var(--teal);font-size:1.04em;margin:0 0 .25em}
+.math{text-align:center;font-weight:bold;border:none}
+code{font:.94em "DejaVu Sans Mono",monospace;color:#08504f}table{width:100%;border-collapse:collapse;font-size:.92em;line-height:1.55}
+th,td{text-align:left;vertical-align:middle;padding:.65em .6em;border-bottom:1px solid var(--line)}
+th{background:var(--ink);color:white;font-size:.93em}
+tr:nth-child(odd){background:#f5f8f8}tr.em td{background:#d8eee8;color:#074f49;font-weight:700}.num td:nth-child(2){font-weight:700}
+.figure,.bar{display:flex;margin:1.2em 0 .6em;align-items:stretch;text-align:center}
+.figure>div{flex:1;font-size:.85em;line-height:1.45;padding:1.2em .6em .9em;background:var(--wash)}
+.figure strong{display:block;font:700 2.4em/1.1 Georgia,serif;color:var(--teal);margin-bottom:.2em}.figure>div+div{border-left:3px solid white}
+.figure>div:last-child{background:var(--teal);color:white}.figure>div:last-child strong{color:white}
+.bar span{background:var(--teal);padding:.5em 0;color:white;font-size:.93em}.bar span+span{background:var(--gold)}
+ol{margin:0;padding:0 0 0 1.5em}li{padding-left:.2em;margin:.5em 0}li::marker{color:var(--teal);font-weight:bold}
+.bib{border-top:1px solid var(--line);padding:.56em 0;font-size:.87em;line-height:1.52}
+.bib .bl{display:block;font-weight:600}.bib small{font-size:.92em;color:var(--gray)}.bib b{color:var(--teal)}
+.grid{display:grid;grid-template-columns:1fr 2fr;gap:9px}.grid label{font-size:.89em;color:var(--teal);font-weight:700}
+select,button{background:white;border:1px solid #90a5a9;border-radius:5px;font:inherit;font-size:.93em;color:var(--ink);padding:.65em;width:100%;max-width:100%;cursor:pointer}
+fieldset{border:1px solid var(--line);margin:.8em 0;padding:.6em;min-inline-size:0}
+fieldset label{font-size:.85em;display:inline-flex;align-items:center;min-height:36px;margin-right:.7em;max-width:100%}input{accent-color:var(--teal);width:16px;height:16px}button{width:auto;padding:.45em .75em;margin:.15em 0;color:var(--teal)}
+details{margin:.65em 0}summary{color:var(--teal);font-weight:bold;cursor:pointer}.ok{color:var(--teal)}.bad{color:var(--gold)}.chip{font-size:.85em}#status{font-size:.95em}#statement{display:block;white-space:pre-wrap;line-height:1.5;padding:.8em 0}
+@media(max-width:600px){body{font-size:15px}.grid{grid-template-columns:1fr}section{margin:10px 0}th,td{padding:.55em .3em;font-size:.89em}h1{font-size:1.58em}.figure>div{font-size:.8em}.bar span{font-size:.82em}.caption{font-size:.87em}br{display:none}}
+.commands th:first-child{width:41%}.commands code{font-size:.87em}@page{size:A4;margin:0}
+@media print{body{background:white;font-size:10.9pt;line-height:1.69;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{max-width:none}
+nav,#demo,.onlyWeb{display:none}section{margin:0;width:210mm;height:297mm;padding:14mm 18mm 13mm;position:relative;break-after:page}section:last-child{break-after:auto}
+footer{position:absolute;bottom:11.5mm;left:18mm;right:18mm;padding-top:3mm}header{padding-bottom:3mm}
+h1{font-size:21pt;line-height:1.3;margin-bottom:4mm}h2{margin:5mm 0 2.5mm}p{margin:3mm 0}
+.kicker{margin-top:5mm}th,td{padding:.48em .58em}.caption{font-size:9pt}a{text-decoration:none}.bib{font-size:10.3pt;padding:.9em 0}.bib small{font-size:9.4pt}
+}
+@media print {
+  #p13 th:first-child{width:19%}
+  #p13 th:nth-child(2){width:43%}
+  #p1 h1{font-size:26pt}
+  #p1 .figure{margin-top:1.5em}
+  #p6 th,#p6 td{padding:.4em .58em}
+  #p6 p{margin:2.6mm 0}
+  #p17 th:first-child{width:38%}
+  code{white-space:nowrap}
+}
+
+.menus td:not(:first-child),.menus th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.challenge th code{color:inherit}
+@media print {
+ #p10 p{margin:2.45mm 0}
+ #p10 aside, #p10 .math{padding:.78em 1.06em;margin:.8em 0}
+ .challenge th:last-child{width:36%}
+ .challenge th:first-child{width:24%}
+ .menus td,.menus th{padding:.46em .58em}
+}
+
+@media print {
+ #p1 .figure{margin-top:1em}
+ #p1 .figure>div{padding:.9em .55em .8em}
+ #p1 p,#p9 p,#p11 p,#p12 p,#p18 p,#p19 p{margin:2.5mm 0}
+ #p1 aside,#p9 aside,#p11 aside,#p11 .math,#p18 aside{margin:.85em 0;padding:.75em 1em}
+ #p11 li{margin:.3em 0}
+ #p11 aside b{margin-bottom:.14em}
+}
+@media(max-width:460px){
+ nav{column-gap:.2em;row-gap:0;flex-wrap:wrap}
+ nav a{font-size:12px;padding:8px 1px}
+}
+
+@media print {
+ #p12 aside{margin:.75em 0;padding:.74em 1em}
+ #p19 li{margin:.33em 0}
+ #p19 h2{margin:4mm 0 2.5mm}
+ #p19 .math{padding:.77em 1em}
+}
+@media(max-width:600px) {
+ #p1 h1 br,#p10 h1 br{display:inline}
+ #p1 .lead{font-size:1em;text-wrap:balance}
+ #p1 h2{text-wrap:wrap}
+ #p1 .authors{font-size:.85em}
+ .kicker{text-wrap:balance}
+}
+
+@media(max-width:600px){
+ #p1 .lead span{display:inline-block}
+ #p1 .figure span{display:block}
+ #p1 .figure>div{padding:.9em .36em}
+}
