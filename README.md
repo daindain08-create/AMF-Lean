@@ -1,5 +1,6 @@
 # AMF Lean · Which Lean proofs should a maintainer keep?
 
+[![J4 checks](https://github.com/daindain08-create/AMF-Lean/actions/workflows/verify.yml/badge.svg?branch=main&event=push)](https://github.com/daindain08-create/AMF-Lean/actions/workflows/verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25729883.svg)](https://doi.org/10.5281/zenodo.25729883)
 [Research page / 研究所](https://ihatov-research-lab.skillfulpecan32.chatgpt.site/publications/amf-lean4/) · [English PDF](https://zenodo.org/records/25729883/files/AMF_Lean4_J4_EN.pdf) · [日本語 PDF](https://zenodo.org/records/25729883/files/AMF_Lean4_J4_JA.pdf) · [Supplement guide / 検算手順](Verification-guide.md)
 
@@ -13,18 +14,23 @@ Which Lean 4 proofs must a maintainer retain to reproduce an earlier audit of ax
 
 ## Inspect and reproduce
 
-Download [AMF_Lean4_J4_Supplement.zip](AMF_Lean4_J4_Supplement.zip) and extract it into a new directory. Start with the [appendix](AMF_Lean4_J4_Appendix.pdf) and [choice table](Index.csv). The archive is a byte-for-byte copy of the [Zenodo supplement](https://zenodo.org/records/25729883/files/AMF_Lean4_J4_Supplement.zip). Archive SHA-256 is `d38a79dcd560429e0be2ca1100084396f78a8042ad80ab190d1ab805cee9032c`.
+[Browse all 120 files](AMF_Lean4_J4/) · [Lean theory](AMF_Lean4_J4/S1/lean/) · [38-ID certificate](AMF_Lean4_J4/S6/FixedCopyV2.lean) · [Python entry point](AMF_Lean4_J4/review.py)
+
+The badge tracks push checks on main. Each push to main and pull request checks the archive digest, compares the expanded tree with the archive, and runs the Python and JavaScript checks. Use **Actions → J4 checks → Run workflow** with the Lean option for the extended replay.
+
+バッジは main の更新時に行う原本照合と Python・JavaScript 検算の状態です。Lean 4.33.1 による再実行は手動で選べます。検算範囲は[付録の手順](AMF_Lean4_J4/README.md)に記載しています。
+
+For offline use, download [AMF_Lean4_J4_Supplement.zip](AMF_Lean4_J4_Supplement.zip) and extract it into a new directory. Start with the [appendix](AMF_Lean4_J4_Appendix.pdf) and [choice table](Index.csv). The archive is a byte-for-byte copy of the [Zenodo supplement](https://zenodo.org/records/25729883/files/AMF_Lean4_J4_Supplement.zip). Archive SHA-256 is `d38a79dcd560429e0be2ca1100084396f78a8042ad80ab190d1ab805cee9032c`.
 
 From the repository root on Linux with Python 3.10+ and Node 18+:
 
 ```sh
-python3 -m zipfile -e AMF_Lean4_J4_Supplement.zip unpacked
-cd unpacked/AMF_Lean4_J4
+cd AMF_Lean4_J4
 sha256sum -c CHECKSUMS.sha256
 python3 -IB review.py --js
 ```
 
-These checks cover stored records and JavaScript behavior. To rerun the Lean checks, see the [guide](Verification-guide.md) for Lean 4.33.1 on x86-64 Linux. No new Lean run was performed when preparing this mirror.
+These checks cover stored records and JavaScript behavior. To rerun the Lean checks, see the [guide](Verification-guide.md) for Lean 4.33.1 on x86-64 Linux.
 
 ## Cite and reuse / 引用と利用条件
 
