@@ -22,3 +22,9 @@ preferred-citation:
   doi: "10.5281/zenodo.25729883"
   url: "https://zenodo.org/records/25729883"
   notes: "Preprint"
+
+contact:
+  - given-names: "Daisuke"
+    family-names: "Abe"
+    affiliation: "IHATOV RESEARCH LAB"
+    orcid: "https://orcid.org/0009-0008-5871-5451"
