@@ -1,4 +1,6 @@
 # AMF Lean · Which Lean proofs should a maintainer keep?
+Researcher · [dinastand (Daisuke Abe / 阿部大輔) · ORCID 0009-0008-5871-5451](https://orcid.org/0009-0008-5871-5451)
+
 
 [![J4 checks](https://github.com/daindain08-create/AMF-Lean/actions/workflows/verify.yml/badge.svg?branch=main&event=push)](https://github.com/daindain08-create/AMF-Lean/actions/workflows/verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25729883.svg)](https://doi.org/10.5281/zenodo.25729883)
